@@ -76,6 +76,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCapabilities } from "@/contexts/CapabilitiesContext";
+import { useChatMode } from "@/hooks/useChatUser";
 import { logout as logoutRequest } from "@/services/authService";
 import { canAccessNavGroup, hasRole } from "@/utils/roleUtils";
 import type { Role } from "@/types/auth";
@@ -338,14 +339,18 @@ export default function AppLayout({ children, fullBleed }: AppLayoutProps) {
     [],
   );
 
+  const { data: chatMode } = useChatMode();
+
   // Capability-gated items (Content Classification, CLF-06). Hidden only once
   // capabilities have loaded and say so — never while loading.
   const hiddenByCapability = useMemo(() => {
     const hidden = new Set<string>();
     if (capabilitiesLoading) return hidden;
     if (!classificationCapabilities.some((c) => c.is_enabled)) hidden.add("/classification");
+    // Basic Knowledge Assistant (CHAT_ACCESS_MODE=basic) has no demo users to manage.
+    if (chatMode === "basic") hidden.add("/chat-with-ck/admin");
     return hidden;
-  }, [capabilitiesLoading, classificationCapabilities]);
+  }, [capabilitiesLoading, classificationCapabilities, chatMode]);
 
   // Role-aware navigation — only show groups the current role may access.
   // This is UX only; the backend enforces real permissions regardless.

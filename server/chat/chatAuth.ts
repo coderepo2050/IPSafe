@@ -13,6 +13,7 @@ import { chatLogins, chatUsers, type ChatLogin, type ChatUser } from "@shared/ch
 import { chatDb, ChatNotConfiguredError } from "./db";
 import { sha256 } from "./crypto";
 import { getMe, KbError, type CbMe } from "./kbClient";
+import { parseChatAccessMode, type ChatAccessMode } from "./chatRules";
 
 // NOTE: chat-level refusals use 403 + `code`, never 401. The browser's global
 // fetch interceptor treats ANY /api 401 as "CB session expired" and logs the
@@ -182,6 +183,34 @@ export async function requireChatUser(req: Request, res: Response, next: NextFun
 
 export function chatContext(res: Response): ChatContext {
   return res.locals.chat as ChatContext;
+}
+
+// ─── Access mode ────────────────────────────────────────────────────────────
+
+/** Read on every request so a restart with a new CHAT_ACCESS_MODE is all it takes. */
+export function chatAccessMode(): ChatAccessMode {
+  return parseChatAccessMode(process.env.CHAT_ACCESS_MODE);
+}
+
+/**
+ * The Knowledge Assistant routes (search APIs, search, retrievefile, history,
+ * settings). Basic mode: a CB login is enough (sets res.locals.cb and
+ * res.locals.chatBasic). Secured mode: exactly requireChatUser.
+ */
+export async function requireChatAccess(req: Request, res: Response, next: NextFunction) {
+  if (chatAccessMode() === "secured") return requireChatUser(req, res, next);
+  try {
+    res.locals.cb = await cbIdentity(req);
+    res.locals.chatBasic = true;
+    next();
+  } catch (err) {
+    sendChatError(res, err);
+  }
+}
+
+/** True when requireChatAccess let this request through in basic mode. */
+export function isBasicAccess(res: Response): boolean {
+  return res.locals.chatBasic === true;
 }
 
 /** Housekeeping: drop expired sign-ins. */

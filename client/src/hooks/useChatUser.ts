@@ -127,3 +127,19 @@ export function useChatSearchApis(chatUserId: string | undefined) {
     refetchInterval: 60_000,
   });
 }
+
+export type ChatAccessMode = "basic" | "secured";
+
+/**
+ * Which Knowledge Assistant to open (server CHAT_ACCESS_MODE).
+ * basic   → straight into the chat under the CB login (no demo users).
+ * secured → the demo-user sign-in gate (Chat V1).
+ */
+export function useChatMode() {
+  return useQuery({
+    queryKey: ["chat", "mode"] as const,
+    queryFn: async () => (await chatFetch<{ mode?: string }>("/api/chat/mode")).mode === "basic" ? "basic" : "secured",
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+}

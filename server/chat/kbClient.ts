@@ -177,4 +177,23 @@ export async function searchWithToken(
   return { status: res.status, statusText: res.statusText, ok: res.ok, data: await readBody(res) };
 }
 
+/**
+ * Basic mode only (CHAT_ACCESS_MODE=basic): search under the operator's own CB
+ * login, exactly as the pre-V1 Knowledge Assistant did through /api/test-api/call.
+ * Document security then follows that CB account, not a demo user. Secured mode
+ * never calls this — it uses searchWithToken.
+ */
+export async function searchWithCookie(
+  searchPath: string,
+  payload: Record<string, unknown>,
+): Promise<SearchResponse> {
+  const res = await cookieFetch(`${EXTERNAL_API_BASE_URL}${searchPath}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(60_000),
+  });
+  return { status: res.status, statusText: res.statusText, ok: res.ok, data: await readBody(res) };
+}
+
 export { errorMessage as kbErrorMessage };

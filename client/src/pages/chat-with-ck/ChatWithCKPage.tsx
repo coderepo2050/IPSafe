@@ -35,7 +35,8 @@ import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { useAuth } from "@/contexts/AuthContext";
-import { chatFetch, isSignedOut, useChatSearchApis } from "@/hooks/useChatUser";
+import { chatFetch, isSignedOut, useChatMode, useChatSearchApis } from "@/hooks/useChatUser";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import type { ChatMeDto } from "@shared/chatSchema";
 import { DocumentViewer } from "@/components/DocumentViewer";
 import { GuardrailSearchNotice } from "@/components/guardrails/GuardrailSearchNotice";
@@ -260,8 +261,41 @@ function fromStoredSession(s: StoredChatSession): ChatSession {
 // Main Page Component
 // =====================================================================
 
-/** KA-1: the chat only opens for a signed-in demo user. */
+/**
+ * CHAT_ACCESS_MODE=basic (default): the Knowledge Assistant opens straight away
+ * under the CB login, with every active knowledge base.
+ * CHAT_ACCESS_MODE=secured — KA-1: only for a signed-in demo user.
+ */
 export default function ChatWithCKPage() {
+  const modeQuery = useChatMode();
+  const { username } = useAuth();
+
+  if (modeQuery.isLoading) {
+    return (
+      <div className="flex h-full items-center justify-center p-10">
+        <LoadingSpinner size="lg" />
+      </div>
+    );
+  }
+
+  // Fail closed, but say why (e.g. a server started before this route existed).
+  if (modeQuery.error) {
+    return (
+      <div className="mx-auto max-w-md p-10">
+        <Alert variant="destructive">
+          <AlertDescription>Knowledge Assistant is unavailable: {modeQuery.error.message}</AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  if (modeQuery.data === "basic") {
+    const name = username || "operator";
+    const basicUser: ChatMeDto = { id: `cb:${name}`, username: name, displayName: name, roles: [], groupCount: 0 };
+    return <ChatWorkspace key={basicUser.id} chatUser={basicUser} basic onSwitchUser={() => {}} onSignedOut={() => {}} />;
+  }
+
+  // Secured mode, or the mode could not be read — the gate shows any error.
   return (
     <ChatUserGate>
       {({ me, switchUser, signedOut }) => (
@@ -273,11 +307,13 @@ export default function ChatWithCKPage() {
 
 interface ChatWorkspaceProps {
   chatUser: ChatMeDto;
+  /** Basic Knowledge Assistant: no demo-user chip / Switch user. */
+  basic?: boolean;
   onSwitchUser: () => void;
   onSignedOut: () => void;
 }
 
-function ChatWorkspace({ chatUser, onSwitchUser, onSignedOut }: ChatWorkspaceProps) {
+function ChatWorkspace({ chatUser, basic = false, onSwitchUser, onSignedOut }: ChatWorkspaceProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -377,9 +413,10 @@ function ChatWorkspace({ chatUser, onSwitchUser, onSignedOut }: ChatWorkspacePro
   const noAccessMessage = useMemo(() => {
     if (isLoadingApis || apisError || !searchApisResponse) return null;
     if (!searchApisResponse.hasRoles) return "You have no access profile yet. Ask a Chat Admin to assign one.";
+    if (availableApis.length === 0 && basic) return "No knowledge base is active right now. Activate a search API, then try again.";
     if (availableApis.length === 0) return "None of your roles has an active knowledge base right now. Ask a Chat Admin to check your roles.";
     return null;
-  }, [isLoadingApis, apisError, searchApisResponse, availableApis.length]);
+  }, [isLoadingApis, apisError, searchApisResponse, availableApis.length, basic]);
   const publicOnlyNote =
     selectedApiDetails?.secured && (searchApisResponse?.groupCount ?? 0) === 0
       ? "You have no security groups, so only public documents will be returned."
@@ -1499,7 +1536,11 @@ function ChatWorkspace({ chatUser, onSwitchUser, onSignedOut }: ChatWorkspacePro
             <h1 className="text-sm font-semibold tracking-tight text-foreground whitespace-nowrap">Knowledge Assistant</h1>
 
             {/* KA-4: demo user, their roles, and "Switch user" */}
-            <ChatUserChip me={chatUser} onSwitchUser={onSwitchUser} />
+            {basic ? (
+              <div className="mx-auto" />
+            ) : (
+              <ChatUserChip me={chatUser} onSwitchUser={onSwitchUser} />
+            )}
 
             {/* Right-side action buttons */}
             <div className="flex items-center gap-1 shrink-0 ml-auto">

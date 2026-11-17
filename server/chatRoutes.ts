@@ -10,7 +10,7 @@
  * proxy in routes.ts.
  */
 import express, { type Express, type Request, type Response } from "express";
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, like, sql } from "drizzle-orm";
 import {
   chatConsumerRoles,
   chatLogins,
@@ -38,12 +38,15 @@ import {
   CHAT_COOKIE,
   CHAT_IDLE_MS,
   HttpError,
+  chatAccessMode,
   chatContext,
   clearChatCookie,
   purgeExpiredLogins,
+  isBasicAccess,
   readCookie,
   requireCbAdmin,
   requireCbLogin,
+  requireChatAccess,
   requireChatUser,
   sendChatError,
   setChatCookie,
@@ -55,6 +58,7 @@ import {
   isApiSecured,
   kbErrorMessage,
   listCbUsers,
+  searchWithCookie,
   searchWithToken,
   type CbUser,
 } from "./chat/kbClient";
@@ -63,6 +67,8 @@ import {
   SESSION_ID_PATTERN,
   USERNAME_PATTERN,
   allowedApisFromRoles,
+  basicOwnerPrefix,
+  basicSessionKey,
   buildUserContext,
   canOpenDocument,
   documentIdentifiers,
@@ -348,6 +354,94 @@ async function meDto(user: ChatUser): Promise<ChatMeDto> {
     roles: roles.map((r) => ({ id: r.id, name: profileName(r) })),
     groupCount: (user.securityGroups ?? []).length,
   };
+}
+
+// ─── Basic mode (CHAT_ACCESS_MODE=basic) ────────────────────────────────────
+// The pre-V1 Knowledge Assistant: the operator's own CB login, every active
+// knowledge base, history per CB username. No demo user, profile or groups.
+
+/** Same request/response shape as the secured search, minus profiles and user_context. */
+async function basicSearch(req: Request, res: Response): Promise<void> {
+  const apiName = str(req.body?.apiName);
+  if (!apiName) throw new HttpError(400, "apiName is required");
+  const api = (await activeApis()).get(apiName);
+  if (!api) throw new HttpError(404, `"${apiName}" is not an active knowledge base`);
+
+  const payload: Record<string, unknown> = {
+    search_term: typeof req.body?.searchTerm === "string" ? req.body.searchTerm : "",
+  };
+  const scope = req.body?.scope;
+  const filters = req.body?.filters;
+  if (scope && typeof scope === "object" && !Array.isArray(scope) && Object.keys(scope).length) payload.scope = scope;
+  if (filters && typeof filters === "object" && !Array.isArray(filters) && Object.keys(filters).length) payload.filters = filters;
+
+  const upstream = await searchWithCookie(api.searchPath, payload);
+  // Never pass an upstream 401 through: the browser would log the operator out of CB.
+  const status = upstream.status === 401 ? 502 : upstream.status;
+  res.status(status).json({
+    status,
+    statusText: upstream.statusText,
+    success: upstream.ok,
+    data: upstream.ok ? upstream.data : { message: kbErrorMessage(upstream.data, upstream.statusText), detail: upstream.data },
+    url: api.searchPath,
+    timestamp: new Date().toISOString(),
+    requestBody: payload,
+    roleLabel: null,
+    security: { secured: false, principalCount: 0, publicOnly: false },
+  });
+}
+
+interface BasicSessionValue {
+  id: string;
+  title: string;
+  searchApiName: string | null;
+  model: string | null;
+  messages: unknown[];
+  messageCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+function basicSessionDto(v: BasicSessionValue) {
+  return { ...v, chatUserId: null, roleLabel: null };
+}
+
+async function listBasicSessions(cbUsername: string) {
+  const rows = await chatDb()
+    .select({ value: chatSettings.value })
+    .from(chatSettings)
+    .where(like(chatSettings.key, `${basicOwnerPrefix(cbUsername)}%`));
+  return rows
+    .map((r) => r.value as BasicSessionValue)
+    .filter((v) => v && typeof v === "object" && typeof v.id === "string")
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    .map(basicSessionDto);
+}
+
+async function saveBasicSession(
+  cbUsername: string,
+  s: { id: string; title: string; searchApiName: string | null; model: string | null; messages: unknown[]; createdAt: Date },
+) {
+  const key = basicSessionKey(cbUsername, s.id);
+  const db = chatDb();
+  // Keep the first createdAt of an existing conversation.
+  const [existing] = await db.select({ value: chatSettings.value }).from(chatSettings).where(eq(chatSettings.key, key));
+  const now = new Date().toISOString();
+  const value: BasicSessionValue = {
+    id: s.id,
+    title: s.title,
+    searchApiName: s.searchApiName,
+    model: s.model,
+    messages: s.messages,
+    messageCount: s.messages.length,
+    createdAt: (existing?.value as BasicSessionValue | undefined)?.createdAt ?? s.createdAt.toISOString(),
+    updatedAt: now,
+  };
+  await db
+    .insert(chatSettings)
+    .values({ key, value, updatedBy: cbUsername })
+    .onConflictDoUpdate({ target: chatSettings.key, set: { value, updatedBy: cbUsername, updatedAt: new Date() } });
+  return basicSessionDto(value);
 }
 
 // ─── Routes ─────────────────────────────────────────────────────────────────
@@ -764,6 +858,15 @@ export function registerChatRoutes(app: Express): void {
     }),
   );
 
+  // Which Knowledge Assistant the page should open (CHAT_ACCESS_MODE).
+  app.get(
+    "/api/chat/mode",
+    requireCbLogin,
+    (_req, res) => {
+      res.json({ mode: chatAccessMode() });
+    },
+  );
+
   app.get(
     "/api/chat/me",
     requireChatUser,
@@ -774,8 +877,15 @@ export function registerChatRoutes(app: Express): void {
 
   app.get(
     "/api/chat/search-apis",
-    requireChatUser,
+    requireChatAccess,
     h(async (_req, res) => {
+      if (isBasicAccess(res)) {
+        // Basic: every active knowledge base, no access profiles.
+        const apis: ChatSearchApiDto[] = Array.from((await activeApis()).keys())
+          .map((name) => ({ name, secured: false, roleLabel: "" }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        return res.json({ apis, hasRoles: true, groupCount: 0 });
+      }
       const { user } = chatContext(res);
       const allowed = await allowedApisFor(user.id);
       const apis: ChatSearchApiDto[] = Array.from(allowed.values())
@@ -788,8 +898,9 @@ export function registerChatRoutes(app: Express): void {
   // §7.3 — one secured search.
   app.post(
     "/api/chat/search",
-    requireChatUser,
+    requireChatAccess,
     h(async (req, res) => {
+      if (isBasicAccess(res)) return basicSearch(req, res);
       const { user, login, tokenHash } = chatContext(res);
       const apiName = str(req.body?.apiName);
       if (!apiName) throw new HttpError(400, "apiName is required");
@@ -865,8 +976,10 @@ export function registerChatRoutes(app: Express): void {
   // SR-10 guard, then falls through to the shared retrievefile proxy in routes.ts.
   app.post(
     "/api/chat/retrievefile",
-    requireChatUser,
+    requireChatAccess,
     (req, res, next) => {
+      // Basic: no SR-10 memory — same as the generic /api/search-api/retrievefile.
+      if (isBasicAccess(res)) return next();
       const { login } = chatContext(res);
       const ok = canOpenDocument(login.allowedPaths, {
         folderId: str(req.body?.folder_id),
@@ -886,8 +999,9 @@ export function registerChatRoutes(app: Express): void {
   // Sessions need a bigger body limit than the global 100 KB parser (see index.ts).
   app.get(
     "/api/chat/sessions",
-    requireChatUser,
+    requireChatAccess,
     h(async (_req, res) => {
+      if (isBasicAccess(res)) return res.json({ sessions: await listBasicSessions(res.locals.cb.username) });
       const db = chatDb();
       const [rows, profiles] = await Promise.all([
         db
@@ -904,9 +1018,8 @@ export function registerChatRoutes(app: Express): void {
 
   app.put(
     "/api/chat/sessions/:id",
-    requireChatUser,
+    requireChatAccess,
     h(async (req, res) => {
-      const { user } = chatContext(res);
       const id = req.params.id;
       if (!SESSION_ID_PATTERN.test(id)) throw new HttpError(400, "Invalid session id");
       const rawMessages = req.body?.messages;
@@ -918,6 +1031,15 @@ export function registerChatRoutes(app: Express): void {
       const model = str(req.body?.model).slice(0, 255) || null;
       const createdAtRaw = Date.parse(str(req.body?.createdAt));
       const createdAt = Number.isFinite(createdAtRaw) ? new Date(createdAtRaw) : new Date();
+
+      if (isBasicAccess(res)) {
+        const session = await saveBasicSession(res.locals.cb.username, {
+          id, title, searchApiName, model, messages, createdAt,
+        });
+        return res.json({ session });
+      }
+
+      const { user } = chatContext(res);
 
       // Access profile that serves this API for the user (recorded, not trusted
       // from the body). The id is what history keeps; the name follows renames.
@@ -962,8 +1084,17 @@ export function registerChatRoutes(app: Express): void {
 
   app.delete(
     "/api/chat/sessions/:id",
-    requireChatUser,
+    requireChatAccess,
     h(async (req, res) => {
+      if (isBasicAccess(res)) {
+        // The key embeds the owner, so another operator's session cannot be named.
+        if (SESSION_ID_PATTERN.test(req.params.id)) {
+          await chatDb()
+            .delete(chatSettings)
+            .where(eq(chatSettings.key, basicSessionKey(res.locals.cb.username, req.params.id)));
+        }
+        return res.json({ ok: true });
+      }
       await chatDb()
         .delete(chatSessions)
         .where(and(eq(chatSessions.id, req.params.id), eq(chatSessions.chatUserId, chatContext(res).user.id)));
@@ -973,7 +1104,7 @@ export function registerChatRoutes(app: Express): void {
 
   app.get(
     "/api/chat/settings",
-    requireChatUser,
+    requireChatAccess,
     h(async (_req, res) => {
       const [row] = await chatDb().select().from(chatSettings).where(eq(chatSettings.key, "model_config"));
       res.json({ ...DEFAULT_MODEL_CONFIG, ...((row?.value as object) ?? {}) });

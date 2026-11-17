@@ -3,6 +3,7 @@
  * No database, network or Express here, so each rule can be unit-tested
  * (server/chat/chatRules.test.ts). Spec: FixSummary/ChatApplication/CHAT_V1_REQUIREMENTS.md.
  */
+import { createHash } from "node:crypto";
 import { PUBLIC_PRINCIPAL, normalizePrincipals } from "@shared/principals";
 import type { ApiSnapshotItem } from "@shared/chatSchema";
 
@@ -180,4 +181,41 @@ export function stripScreenFlags(messages: unknown[]): unknown[] {
     }
     return copy;
   });
+}
+
+// ─── Access mode (basic Knowledge Assistant vs. demo-user access) ───────────
+
+/**
+ * `basic`   — the Knowledge Assistant as it was before Chat V1: any signed-in CB
+ *             operator chats with every active knowledge base under their own CB
+ *             login; no demo users, access profiles or security groups.
+ * `secured` — Chat V1: a demo user signs in and is limited by access profiles
+ *             and security groups (CHAT_V1_REQUIREMENTS.md).
+ */
+export type ChatAccessMode = "basic" | "secured";
+
+/**
+ * CHAT_ACCESS_MODE: unset/empty or "basic" → basic. Any other value → secured,
+ * so a mistyped setting fails closed rather than opening the chat.
+ */
+export function parseChatAccessMode(raw: string | undefined): ChatAccessMode {
+  const v = (raw ?? "").trim().toLowerCase();
+  return v === "" || v === "basic" ? "basic" : "secured";
+}
+
+/**
+ * Basic-mode history lives in chat_settings (no demo user to own a chat_sessions
+ * row, and the chat migrations stay frozen). Key: `ka:<owner>:<sessionId>` where
+ * owner = first 32 hex chars of sha256(CB username) — fits varchar(100) with a
+ * 64-char session id, and never collides with the `model_config` /
+ * `security_groups` keys.
+ */
+export const BASIC_SESSION_PREFIX = "ka:";
+
+export function basicOwnerPrefix(cbUsername: string): string {
+  return `${BASIC_SESSION_PREFIX}${createHash("sha256").update(cbUsername).digest("hex").slice(0, 32)}:`;
+}
+
+export function basicSessionKey(cbUsername: string, sessionId: string): string {
+  return basicOwnerPrefix(cbUsername) + sessionId;
 }
