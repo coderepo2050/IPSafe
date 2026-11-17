@@ -1,0 +1,423 @@
+/* Material Design Theme Specific Styles - DISABLED */
+
+/* Commented out to prevent bright yellow theme issue */
+/*
+.material .dashboard-gradient-background {
+  background: linear-gradient(135deg, 
+    rgba(99, 102, 241, 0.1) 0%, 
+    rgba(139, 92, 246, 0.05) 25%, 
+    rgba(59, 130, 246, 0.08) 50%, 
+    rgba(16, 185, 129, 0.06) 75%, 
+    rgba(245, 158, 11, 0.04) 100%
+  );
+}
+*/
+
+/* Enhanced card hover effects for Material theme */
+.material .dashboard-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.material .dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Glassmorphism effect for Material theme */
+.material .glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+}
+
+.material.dark .glass-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animated gradient text for Material theme */
+.material .gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  100% {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+/* Enhanced progress bars for Material theme */
+.material .progress-bar {
+  background: linear-gradient(90deg, 
+    rgba(99, 102, 241, 0.1) 0%, 
+    rgba(99, 102, 241, 0.3) 100%
+  );
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.material .progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.4) 50%, 
+    transparent 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Floating animation for action cards in Material theme */
+.material .floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Enhanced button styles for Material theme */
+.material .dashboard-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.material .dashboard-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.material .dashboard-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    transparent 100%
+  );
+  transition: left 0.5s;
+}
+
+.material .dashboard-button:hover::before {
+  left: 100%;
+}
+
+/* Status indicators for Material theme */
+.material .status-online {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Activity feed styling for Material theme */
+.material .activity-item {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.material.dark .activity-item {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.material .activity-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Material Design enhancements for existing dashboard components */
+.material .stat-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.material.dark .stat-card {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.material .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Enhanced card styling */
+.material [data-testid*="card"], .material .card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.material.dark [data-testid*="card"], .material.dark .card {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.material [data-testid*="card"]:hover, .material .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Material Design buttons */
+.material .button, .material button {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.material .button:hover, .material button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Gradient background for the dashboard page */
+.material .dashboard-page {
+  background: linear-gradient(135deg, 
+    rgba(99, 102, 241, 0.05) 0%, 
+    rgba(139, 92, 246, 0.03) 25%, 
+    rgba(59, 130, 246, 0.04) 50%, 
+    rgba(16, 185, 129, 0.03) 75%, 
+    rgba(245, 158, 11, 0.02) 100%
+  );
+  min-height: 100vh;
+}
+
+.material.dark .dashboard-page {
+  background: linear-gradient(135deg, 
+    rgba(99, 102, 241, 0.1) 0%, 
+    rgba(139, 92, 246, 0.05) 25%, 
+    rgba(59, 130, 246, 0.08) 50%, 
+    rgba(16, 185, 129, 0.06) 75%, 
+    rgba(245, 158, 11, 0.04) 100%
+  );
+}
+
+/* ════════════════════════════════════════════════
+   TCS Dark Theme — Enhanced Dashboard Styles
+   ════════════════════════════════════════════════ */
+
+/* TCS Dark: Dashboard cards */
+body.tcs-dark .dashboard-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.tcs-dark .dashboard-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* TCS Dark: Stat card styling */
+body.tcs-dark .stat-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-lg);
+  backdrop-filter: none;
+}
+
+body.tcs-dark .stat-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* TCS Dark: Glass card */
+body.tcs-dark .glass-card {
+  background: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  backdrop-filter: none;
+}
+
+/* TCS Dark: Activity items */
+body.tcs-dark .activity-item {
+  background: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-md);
+}
+
+body.tcs-dark .activity-item:hover {
+  background: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+}
+
+/* TCS Dark: Card and general overrides */
+body.tcs-dark [data-testid*="card"],
+body.tcs-dark .card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body.tcs-dark [data-testid*="card"]:hover,
+body.tcs-dark .card:hover {
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* TCS Dark: Buttons */
+body.tcs-dark .button,
+body.tcs-dark button {
+  border-radius: var(--tcs-radius-md);
+}
+
+/* ════════════════════════════════════════════════
+   Horizon UI — Enhanced Dashboard Overrides
+   ════════════════════════════════════════════════ */
+
+/* Horizon UI: Dashboard page background — flat #F4F7FE */
+.horizon-ui .dashboard-page {
+  background: #F4F7FE !important;
+  min-height: 100vh;
+}
+
+/* Horizon UI: Dashboard cards — white, no glassmorphism */
+.horizon-ui .dashboard-card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+  transition: all 0.2s ease !important;
+}
+
+.horizon-ui .dashboard-card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Horizon UI: Stat cards — white solid background */
+.horizon-ui .stat-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+.horizon-ui .stat-card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Horizon UI: General card overrides — no glassmorphism */
+.horizon-ui [data-testid*="card"],
+.horizon-ui .card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+.horizon-ui [data-testid*="card"]:hover,
+.horizon-ui .card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Horizon UI: Glass card — solid white, no blur */
+.horizon-ui .glass-card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+}
+
+/* Horizon UI: Activity items */
+.horizon-ui .activity-item {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 14px !important;
+}
+
+.horizon-ui .activity-item:hover {
+  background: rgba(67, 24, 255, 0.04) !important;
+  border-color: rgba(67, 24, 255, 0.15) !important;
+}
+
+/* Horizon UI: Buttons — pill shape, no translateY */
+.horizon-ui .button,
+.horizon-ui .dashboard-button {
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+}
+
+/* Horizon UI: Dashboard section titles */
+.horizon-ui .dashboard-section-title {
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+
+.horizon-ui .dashboard-section-title .section-icon {
+  color: #4318FF !important;
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+    />
+    <title>TCS AI Context Builder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <script>
+      // Apply theme classes synchronously before React renders to prevent flash
+      (function () {
+        var theme = localStorage.getItem("context-craft-theme");
+        if (theme === "tcs-dark") {
+          document.documentElement.classList.add("tcs-dark", "dark");
+          document.body.classList.add("tcs-dark");
+          document.body.setAttribute("data-theme", "tcs-dark");
+        } else if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (theme === "heroui") {
+          document.documentElement.classList.add("heroui");
+          document.body.classList.add("heroui");
+          document.body.setAttribute("data-theme", "heroui");
+        } else if (theme === "google-design") {
+          document.documentElement.classList.add("google-design");
+          document.body.classList.add("google-design");
+          document.body.setAttribute("data-theme", "google-design");
+        } else if (theme === "horizon-ui") {
+          document.documentElement.classList.add("horizon-ui");
+          document.body.classList.add("horizon-ui-active");
+          document.body.setAttribute("data-theme", "horizon-ui");
+        } else if (theme === "material") {
+          document.documentElement.classList.add("material");
+        } else {
+          document.documentElement.classList.add(theme || "light");
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <script
+      type="text/javascript"
+      src="https://replit.com/public/js/replit-dev-banner.js"
+    ></script>
+  </body>
+</html>

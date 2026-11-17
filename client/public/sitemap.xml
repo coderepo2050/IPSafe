@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- AUTH -->
+  <url><loc>http://localhost:5000/login</loc></url>
+  <url><loc>http://localhost:5000/403</loc></url>
+  <!-- OVERVIEW -->
+  <url><loc>http://localhost:5000/</loc></url>
+  <url><loc>http://localhost:5000/quick-setup</loc></url>
+  <url><loc>http://localhost:5000/quick-setup-2</loc></url>
+  <!-- PROFILES -->
+  <url><loc>http://localhost:5000/test-dataset</loc></url>
+  <url><loc>http://localhost:5000/import-connectors</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-s3</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-gcs</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-azure</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-fileshare</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-google-drive</loc></url>
+  <url><loc>http://localhost:5000/import-connectors/new-file-upload</loc></url>
+  <url><loc>http://localhost:5000/parsers</loc></url>
+  <url><loc>http://localhost:5000/parsers/new</loc></url>
+  <url><loc>http://localhost:5000/parsers/new-azure</loc></url>
+  <url><loc>http://localhost:5000/parsers/new-google</loc></url>
+  <url><loc>http://localhost:5000/parsers/new-tesseract</loc></url>
+  <url><loc>http://localhost:5000/parsers/new-paddle</loc></url>
+  <url><loc>http://localhost:5000/parsers/new-unstructured</loc></url>
+  <url><loc>http://localhost:5000/document-analyzer</loc></url>
+  <url><loc>http://localhost:5000/textprocessing</loc></url>
+  <url><loc>http://localhost:5000/chunking</loc></url>
+  <url><loc>http://localhost:5000/embedding</loc></url>
+  <url><loc>http://localhost:5000/export</loc></url>
+  <!-- PIPELINES -->
+  <url><loc>http://localhost:5000/process-jobs</loc></url>
+  <url><loc>http://localhost:5000/create-pipeline</loc></url>
+  <url><loc>http://localhost:5000/pipeline-designer</loc></url>
+  <url><loc>http://localhost:5000/new-process-designer</loc></url>
+  <url><loc>http://localhost:5000/workflow-designer</loc></url>
+  <url><loc>http://localhost:5000/workflow-designer/canvas</loc></url>
+  <url><loc>http://localhost:5000/workflow-designer/runs</loc></url>
+  <!-- SEARCH / API -->
+  <url><loc>http://localhost:5000/api/manage-new</loc></url>
+  <url><loc>http://localhost:5000/api/manage-new/create</loc></url>
+  <url><loc>http://localhost:5000/api</loc></url>
+  <url><loc>http://localhost:5000/create-api</loc></url>
+  <url><loc>http://localhost:5000/redesign-api</loc></url>
+  <url><loc>http://localhost:5000/api-logs</loc></url>
+  <url><loc>http://localhost:5000/test-api</loc></url>
+  <url><loc>http://localhost:5000/api-metrics</loc></url>
+  <url><loc>http://localhost:5000/evaluation-metrics-new</loc></url>
+  <url><loc>http://localhost:5000/evaluation-metrics</loc></url>
+  <url><loc>http://localhost:5000/test-api-metrics</loc></url>
+  <!-- CHAT -->
+  <url><loc>http://localhost:5000/chat-with-ck</loc></url>
+  <url><loc>http://localhost:5000/rtg</loc></url>
+  <!-- GUARDRAILS -->
+  <url><loc>http://localhost:5000/guardrails</loc></url>
+  <url><loc>http://localhost:5000/guardrails/policies</loc></url>
+  <url><loc>http://localhost:5000/guardrails/policies/new</loc></url>
+  <url><loc>http://localhost:5000/guardrails/test</loc></url>
+  <url><loc>http://localhost:5000/guardrails/events</loc></url>
+  <!-- SYSTEM -->
+  <url><loc>http://localhost:5000/system-settings/health-report</loc></url>
+  <url><loc>http://localhost:5000/system-settings/connectors</loc></url>
+  <url><loc>http://localhost:5000/admin/users</loc></url>
+  <url><loc>http://localhost:5000/system-settings/admin</loc></url>
+  <!-- DEV / SANDBOX -->
+  <url><loc>http://localhost:5000/test-page</loc></url>
+  <url><loc>http://localhost:5000/table-demo</loc></url>
+  <url><loc>http://localhost:5000/test-parser</loc></url>
+</urlset>

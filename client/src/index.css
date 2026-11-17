@@ -1,0 +1,1554 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import "./styles/tokens.css";
+@import "./styles/components.css";
+@import "./styles/dashboard.css";
+@import "./styles/enhanced-dashboard.css";
+@import "./styles/forms.css";
+@import "./styles/tables.css";
+@import "./styles/navigation.css";
+@import "./styles/layout.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme */
+  --background: 0 0% 100%;
+  --foreground: 222 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 84% 4.9%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222 84% 4.9%;
+  --sidebar-primary: 221 83% 53%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 210 40% 96%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 221 83% 53%;
+  --radius: 8px;
+  --font-sans:
+    "DM Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dark {
+  --background: 222 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 32% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 32% 17%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 217 32% 17%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217 32% 17%;
+  --input: 217 32% 17%;
+  --ring: 224 71% 4%;
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+  --sidebar-background: 222 84% 4.9%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 217 91% 60%;
+  --sidebar-primary-foreground: 222 47% 11%;
+  --sidebar-accent: 217 32% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 32% 17%;
+  --sidebar-ring: 217 91% 60%;
+}
+
+.material {
+  /* Material Dashboard inspired theme */
+  --background: 220 33% 97%;
+  --foreground: 218 32% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 218 32% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 218 32% 16%;
+  --primary: 214 77% 51%;
+  --primary-foreground: 210 40% 98%;
+  /* Neutral secondary (was hot pink 340 82% 58%, which clashed with the blue
+     theme on hover across badges/buttons). Pink is retained as --chart-2. */
+  --secondary: 214 30% 92%;
+  --secondary-foreground: 222 40% 18%;
+  --muted: 220 21% 90%;
+  --muted-foreground: 220 15% 45%;
+  --accent: 199 89% 60%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 4 86% 58%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 218 32% 90%;
+  --input: 218 32% 90%;
+  --ring: 214 77% 51%;
+  --success: 142 65% 45%;
+  --warning: 31 92% 52%;
+  --chart-1: 214 77% 51%;
+  --chart-2: 340 82% 58%;
+  --chart-3: 173 58% 52%;
+  --chart-4: 48 100% 50%;
+  --chart-5: 199 89% 60%;
+  --sidebar-background: 221 64% 22%;
+  /* Dark purple sidebar */
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 214 77% 51%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 217 32% 28%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 32% 35%;
+}
+
+/* ── Data-visualisation slots ──────────────────────────────────────────────
+   Two categorical series colours for charts (currently the Entity Extraction
+   Evaluate panel). Deliberately NOT the `--chart-*` tokens above: these are a
+   validated pair — checked for the lightness band, chroma floor, contrast
+   against the surface, and separation under all three forms of colour-vision
+   deficiency, in BOTH modes. Adding a third slot means re-validating the set,
+   not appending a hue that looks different to normal vision.
+
+   Space-separated RGB so a fill can take an opacity: rgb(var(--viz-1) / 0.12).
+   The dark values are the same two hues re-stepped for the dark surface — not
+   an automatic lightening of the light ones. */
+:root {
+  --viz-1: 42 120 214;  /* blue   #2a78d6 */
+  --viz-2: 235 104 52;  /* orange #eb6834 */
+}
+
+.dark {
+  --viz-1: 57 135 229;  /* blue   #3987e5 */
+  --viz-2: 217 89 38;   /* orange #d95926 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: var(--app-root-size);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body, #root {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+    line-height: 1.2;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight;
+    line-height: 1.3;
+  }
+
+  h3 {
+    @apply text-xl font-medium;
+    line-height: 1.4;
+  }
+
+  h4 {
+    @apply text-lg font-medium;
+    line-height: 1.5;
+  }
+
+  h5 {
+    @apply text-base font-medium;
+    line-height: 1.5;
+  }
+
+  h6 {
+    @apply text-sm font-medium;
+    line-height: 1.5;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  [data-keyboard-nav="true"] *:focus {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Theme-aware native form controls
+     Ensures checkboxes / radios / range inputs pick up the active theme's
+     primary color (blue for default & Material UI, purple for Horizon UI,
+     blue for dark, etc.) instead of the browser default black/grey. */
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: hsl(var(--primary));
+  }
+
+  .page-transition {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card > * + * {
+    margin-top: 0 !important;
+  }
+
+  [class*="space-y"] > * {
+    margin-top: 0 !important;
+  }
+
+  [class*="space-y-4"] > * + * {
+    margin-top: 1rem !important;
+  }
+
+  [class*="space-y-6"] > * + * {
+    margin-top: 1.5rem !important;
+  }
+
+  [class*="space-y-8"] > * + * {
+    margin-top: 2rem !important;
+  }
+
+  [class*="space-y-12"] > * + * {
+    margin-top: 3rem !important;
+  }
+
+  button {
+    contain: layout;
+    min-width: fit-content;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  .card {
+    contain: layout style;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  [data-sonner-toaster] {
+    position: fixed !important;
+    will-change: transform, opacity;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  [data-radix-select-content],
+  [data-radix-dropdown-menu-content],
+  [data-radix-popover-content] {
+    max-width: calc(100vw - 2rem) !important;
+    overflow: hidden !important;
+  }
+
+  [data-radix-select-viewport] {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .text-overflow-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card,
+  [role="dialog"],
+  [data-radix-dialog-content] {
+    overflow: hidden;
+    contain: paint;
+  }
+
+  td,
+  th {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+
+  [data-radix-select-trigger] {
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+
+  [data-radix-select-item],
+  [data-radix-dropdown-menu-item] {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .select-dropdown-item-label {
+    display: inline-block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .select-dropdown-item-label-inner {
+    display: inline-block;
+    padding-right: 1rem;
+    will-change: transform;
+    animation: none;
+  }
+
+  [data-highlighted] .select-dropdown-item-label-inner {
+    animation: marquee 15s linear infinite;
+    animation-delay: 500ms;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* App-wide: bump fixed pixel typography on laptop-sized viewports */
+@media (max-width: 1536px) {
+  [class*="text-[8"] {
+    font-size: 11px !important;
+  }
+  [class*="text-[9px]"] {
+    font-size: 11px !important;
+  }
+  [class*="text-[10px]"] {
+    font-size: 12px !important;
+  }
+  [class*="text-[11px]"] {
+    font-size: 13px !important;
+  }
+}
+
+/* Material UI Theme */
+.materialui {
+  --materialui-primary: #1976d2;
+  --materialui-secondary: #dc004e;
+  --materialui-success: #2e7d32;
+  --materialui-info: #0288d1;
+  --materialui-warning: #ed6c02;
+  --materialui-error: #d32f2f;
+  --materialui-background: #f0f2f7;
+  --materialui-surface: #ffffff;
+  --materialui-text: #212529;
+  --materialui-text-secondary: #6c757d;
+  --materialui-border: #e5e7eb;
+  --materialui-shadow-sm:
+    0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --materialui-shadow-md:
+    0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --materialui-shadow-lg:
+    0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --materialui-radius-sm: 0.375rem;
+  --materialui-radius-md: 0.5rem;
+  --materialui-radius-lg: 0.75rem;
+  --materialui-radius-xl: 1rem;
+}
+
+.materialui table {
+  background: var(--materialui-surface);
+  border-radius: var(--materialui-radius-xl);
+  box-shadow: var(--materialui-shadow-lg);
+  overflow: hidden;
+}
+
+.materialui thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.materialui th {
+  color: white !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1rem 1.5rem;
+  border: none !important;
+}
+
+.materialui td {
+  padding: 1rem 1.5rem;
+  border: none !important;
+  color: var(--materialui-text);
+  font-size: 0.875rem;
+}
+
+.materialui tbody tr {
+  border-bottom: 1px solid var(--materialui-border) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.materialui tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.05) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.materialui tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+/* Pipeline Designer */
+.pipeline-designer .card-content {
+  overflow: visible !important;
+}
+
+.pipeline-designer [data-radix-select-content] {
+  z-index: 9999 !important;
+  position: fixed !important;
+  max-width: 400px !important;
+  min-width: 250px !important;
+  width: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: translateX(0) !important;
+  margin-left: 0 !important;
+}
+
+.pipeline-designer .card,
+.pipeline-designer .card-content,
+.pipeline-designer [data-radix-scroll-area-root],
+.pipeline-designer [data-radix-scroll-area-viewport] {
+  overflow: visible !important;
+  contain: none !important;
+}
+
+/* Sidebar — ensure nav scrolls within constrained height */
+aside.bg-sidebar nav {
+  overflow-y: auto !important;
+}
+
+/* Modern Scrollbar — excludes TCS Dark and Horizon UI (they have their own) */
+body:not(.tcs-dark):not(.horizon-ui-active) * {
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #f0f0f0;
+}
+
+body:not(.tcs-dark):not(.horizon-ui-active) *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body:not(.tcs-dark):not(.horizon-ui-active) *::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+body:not(.tcs-dark):not(.horizon-ui-active) *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+  border-radius: 10px;
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+body:not(.tcs-dark):not(.horizon-ui-active) *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 2px solid #e5e5e5;
+}
+
+body:not(.tcs-dark):not(.horizon-ui-active) *::-webkit-scrollbar-thumb:active {
+  background: #2563eb;
+}
+
+/* ── Radix ScrollArea: show the native (blue) scrollbar, hide the custom one.
+   Radix injects an inline style that hides the native scrollbar on its
+   viewport (`scrollbar-width: none` / `::-webkit-scrollbar{display:none}`) and
+   renders its own grey scrollbar instead — which appears on hover. We want the
+   native blue bar (styled by the global rules above) and no grey duplicate, so
+   we re-enable the native scrollbar on the viewport here. The custom Radix
+   scrollbar is hidden in components/ui/scroll-area.tsx. ── */
+[data-radix-scroll-area-viewport] {
+  scrollbar-width: thin !important;
+}
+[data-radix-scroll-area-viewport]::-webkit-scrollbar {
+  display: block !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+
+/* ── Horizon UI scrollbar override — overrides the blue rules above ── */
+body.horizon-ui-active * {
+  scrollbar-width: thin;
+  scrollbar-color: #D0D7F0 transparent;
+}
+body.horizon-ui-active *::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+body.horizon-ui-active *::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+body.horizon-ui-active *::-webkit-scrollbar-thumb {
+  background: #D0D7F0 !important;
+  border-radius: 9999px !important;
+  border: none !important;
+}
+body.horizon-ui-active *::-webkit-scrollbar-thumb:hover {
+  background: #4318FF !important;
+}
+body.horizon-ui-active *::-webkit-scrollbar-thumb:active {
+  background: #3311CC !important;
+}
+
+.dark:not(.tcs-dark) *::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+.dark:not(.tcs-dark) *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+  border: 2px solid #1f2937;
+}
+
+.dark:not(.tcs-dark) *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 2px solid #374151;
+}
+
+/* ═══════════════════════════════════════════════
+   TCS Dark Theme — Brand Guidelines Color System
+   ═══════════════════════════════════════════════ */
+
+/* ── Scrollbar ── */
+body.tcs-dark * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tcs-color-divider-strong) var(--tcs-color-surface);
+}
+
+body.tcs-dark aside.bg-sidebar nav {
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tcs-brand-blue) transparent;
+}
+
+body.tcs-dark aside.bg-sidebar nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+body.tcs-dark aside.bg-sidebar nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.tcs-dark aside.bg-sidebar nav::-webkit-scrollbar-thumb {
+  background: var(--tcs-brand-blue);
+  border-radius: 4px;
+}
+
+body.tcs-dark aside.bg-sidebar nav::-webkit-scrollbar-thumb:hover {
+  background: var(--tcs-color-accent);
+}
+
+body.tcs-dark *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.tcs-dark *::-webkit-scrollbar-track {
+  background: var(--tcs-color-background);
+  border-radius: 8px;
+}
+
+body.tcs-dark *::-webkit-scrollbar-thumb {
+  background: var(--tcs-color-divider-strong);
+  border-radius: 8px;
+  border: 2px solid var(--tcs-color-background);
+  transition: all 0.3s ease;
+}
+
+body.tcs-dark *::-webkit-scrollbar-thumb:hover {
+  background: var(--tcs-brand-blue);
+}
+
+body.tcs-dark *::-webkit-scrollbar-thumb:active {
+  background: var(--tcs-color-accent-cta-hover);
+}
+
+/* ── Core Backgrounds ── */
+body.tcs-dark .bg-background {
+  background-color: var(--tcs-color-background);
+}
+
+body.tcs-dark .card,
+body.tcs-dark .bg-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body.tcs-dark .bg-muted {
+  background-color: var(--tcs-color-surface-alt);
+}
+
+body.tcs-dark .bg-popover {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.tcs-dark .bg-sidebar {
+  background-color: var(--tcs-color-background);
+}
+
+/* ── Navigation (tcs.com inspired left-blue-border active state) ── */
+body.tcs-dark .nav-item {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--tcs-radius-md);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  background-color: transparent;
+  color: var(--tcs-color-text-soft);
+  letter-spacing: 0.01em;
+}
+
+body.tcs-dark .nav-item:hover {
+  background-color: var(--tcs-color-accent-subtle);
+  color: var(--tcs-color-text-primary);
+  border-color: rgba(36, 105, 188, 0.18);
+}
+
+body.tcs-dark .nav-item[data-active="true"],
+body.tcs-dark a[data-active="true"].nav-item {
+  background-color: rgba(36, 105, 188, 0.18) !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(36, 105, 188, 0.22) 0%,
+    rgba(36, 105, 188, 0.08) 100%
+  ) !important;
+  color: var(--tcs-color-text-primary) !important;
+  border-color: transparent !important;
+  border-left: 3px solid var(--tcs-brand-blue) !important;
+  border-radius: 0 var(--tcs-radius-md) var(--tcs-radius-md) 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(36, 105, 188, 0.18) !important;
+  font-weight: 600 !important;
+}
+
+body.tcs-dark .nav-item[data-active="true"] svg {
+  color: var(--tcs-color-accent-link-hover) !important;
+}
+
+/* Sidebar section group headings (matches tcs.com's uppercase tracking) */
+body.tcs-dark .nav-group-title,
+body.tcs-dark aside .text-xs.uppercase,
+body.tcs-dark aside [data-testid="nav-section-title"] {
+  color: var(--tcs-color-text-muted) !important;
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  padding: 0.75rem 1rem 0.5rem !important;
+}
+
+/* Sidebar separator hairline */
+body.tcs-dark aside hr,
+body.tcs-dark aside .border-t,
+body.tcs-dark aside .border-b {
+  border-color: var(--tcs-color-divider) !important;
+}
+
+/* ── Text Colors ── */
+body.tcs-dark .text-foreground {
+  color: var(--tcs-color-text-primary);
+}
+
+body.tcs-dark .text-muted-foreground {
+  color: var(--tcs-color-text-secondary);
+}
+
+body.tcs-dark .text-primary {
+  color: var(--tcs-color-accent);
+}
+
+body.tcs-dark .text-black {
+  color: var(--tcs-color-text-primary) !important;
+}
+
+/* ── Borders ── */
+body.tcs-dark .border-border {
+  border-color: var(--tcs-color-divider) !important;
+}
+
+/* ── Shadows ── */
+body.tcs-dark .shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.tcs-dark .shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.tcs-dark .shadow-md {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.tcs-dark .shadow-lg {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.tcs-dark .shadow-xl {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ── Primary / Accent ── */
+body.tcs-dark .bg-primary {
+  background-color: var(--tcs-brand-blue);
+  color: #ffffff;
+}
+
+body.tcs-dark .bg-primary:hover {
+  background-color: var(--tcs-color-accent-cta-hover);
+}
+
+body.tcs-dark .bg-accent {
+  background-color: var(--tcs-color-accent-subtle);
+}
+
+body.tcs-dark .bg-secondary {
+  background-color: var(--tcs-color-surface-alt);
+}
+
+/* ── Theme Toggle ── */
+body.tcs-dark [data-testid="theme-toggle"] {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  color: var(--tcs-color-text-primary);
+}
+
+body.tcs-dark [data-testid="theme-toggle"]:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+}
+
+/* ── Buttons ── */
+body.tcs-dark button {
+  box-shadow: none !important;
+}
+
+/* ── Links ── */
+body.tcs-dark a:not([class]) {
+  color: var(--tcs-color-accent);
+}
+
+body.tcs-dark a:not([class]):hover {
+  color: var(--tcs-color-accent-link-hover);
+}
+
+/* ── Form Inputs ── */
+body.tcs-dark input,
+body.tcs-dark textarea,
+body.tcs-dark select {
+  background-color: var(--tcs-color-surface);
+  border-color: var(--tcs-color-divider);
+  color: var(--tcs-color-text-primary);
+}
+
+body.tcs-dark input::placeholder,
+body.tcs-dark textarea::placeholder {
+  color: var(--tcs-color-text-muted);
+}
+
+body.tcs-dark input:focus,
+body.tcs-dark textarea:focus,
+body.tcs-dark select:focus {
+  border-color: var(--tcs-brand-blue);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tcs-color-accent-glow);
+}
+
+/* ── White Background Overrides ── */
+body.tcs-dark .bg-white,
+body.tcs-dark .bg-white\/80,
+body.tcs-dark .bg-white\/50 {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+body.tcs-dark .hover\:bg-white:hover {
+  background-color: var(--tcs-color-surface-alt) !important;
+}
+
+/* ── Gray Utility Overrides ── */
+body.tcs-dark .border-gray-200,
+body.tcs-dark .border-gray-200\/40,
+body.tcs-dark .border-gray-200\/60,
+body.tcs-dark .border-gray-300 {
+  border-color: var(--tcs-color-divider) !important;
+}
+
+body.tcs-dark .border-gray-100 {
+  border-color: var(--tcs-color-divider) !important;
+}
+
+body.tcs-dark .bg-gray-50,
+body.tcs-dark .bg-gray-100 {
+  background-color: var(--tcs-color-surface-alt) !important;
+}
+
+body.tcs-dark .hover\:bg-gray-50:hover,
+body.tcs-dark .hover\:bg-gray-100:hover {
+  background-color: var(--tcs-color-surface-alt) !important;
+}
+
+body.tcs-dark .bg-gray-200 {
+  background-color: var(--tcs-color-surface-elevated) !important;
+}
+
+body.tcs-dark .text-gray-400,
+body.tcs-dark .text-gray-500 {
+  color: var(--tcs-color-text-muted) !important;
+}
+
+body.tcs-dark .text-gray-600,
+body.tcs-dark .text-gray-700 {
+  color: var(--tcs-color-text-secondary) !important;
+}
+
+body.tcs-dark .text-gray-800,
+body.tcs-dark .text-gray-900 {
+  color: var(--tcs-color-text-primary) !important;
+}
+
+/* ── Light-only pastel utilities (TCS dark + generic dark) ── */
+html.dark .bg-indigo-100,
+body.tcs-dark .bg-indigo-100 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.dark .text-indigo-700,
+html.dark .text-indigo-800,
+body.tcs-dark .text-indigo-700,
+body.tcs-dark .text-indigo-800 {
+  color: #93c5fd !important;
+}
+
+html.dark .bg-green-100,
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-50,
+body.tcs-dark .bg-green-100,
+body.tcs-dark .bg-emerald-100,
+body.tcs-dark .bg-emerald-50 {
+  background-color: rgba(33, 178, 75, 0.15) !important;
+}
+
+html.dark .text-green-700,
+html.dark .text-green-800,
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+body.tcs-dark .text-green-700,
+body.tcs-dark .text-green-800,
+body.tcs-dark .text-emerald-600,
+body.tcs-dark .text-emerald-700 {
+  color: #6ee7a0 !important;
+}
+
+html.dark .border-emerald-200,
+body.tcs-dark .border-emerald-200 {
+  border-color: rgba(33, 178, 75, 0.35) !important;
+}
+
+html.dark .bg-amber-100,
+body.tcs-dark .bg-amber-100 {
+  background-color: rgba(245, 166, 35, 0.15) !important;
+}
+
+html.dark .text-amber-700,
+body.tcs-dark .text-amber-700 {
+  color: #fcd34d !important;
+}
+
+html.dark .bg-rose-100,
+body.tcs-dark .bg-rose-100 {
+  background-color: rgba(228, 0, 43, 0.15) !important;
+}
+
+html.dark .text-rose-700,
+body.tcs-dark .text-rose-700 {
+  color: #fb7185 !important;
+}
+
+html.dark .bg-blue-100,
+body.tcs-dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.dark .text-blue-700,
+html.dark .text-blue-800,
+body.tcs-dark .text-blue-700,
+body.tcs-dark .text-blue-800 {
+  color: #93c5fd !important;
+}
+
+html.dark .border-emerald-200,
+html.dark .border-green-200,
+body.tcs-dark .border-green-200 {
+  border-color: rgba(33, 178, 75, 0.35) !important;
+}
+
+/* Selected / tinted surfaces — avoid invisible primary washes on dark */
+html.dark.tcs-dark .bg-primary\/5,
+body.tcs-dark .bg-primary\/5 {
+  background-color: rgba(36, 105, 188, 0.14) !important;
+}
+
+html.dark.tcs-dark .bg-primary\/10,
+body.tcs-dark .bg-primary\/10 {
+  background-color: rgba(36, 105, 188, 0.18) !important;
+}
+
+body.tcs-dark .hover\:bg-muted\/40:hover {
+  background-color: var(--tcs-color-surface-alt) !important;
+}
+
+/* ── Slate Dark Variants ── */
+body.tcs-dark .dark\:bg-slate-800 {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+body.tcs-dark .dark\:bg-slate-900 {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+body.tcs-dark .dark\:bg-slate-900\/50 {
+  background-color: rgba(19, 26, 36, 0.5) !important;
+}
+
+/* ── Dialog / Sheet overlays ── */
+body.tcs-dark [role="dialog"],
+body.tcs-dark .bg-card {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+/* ── Table overrides ── */
+body.tcs-dark .materialui\:bg-white {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+/* ── Recharts / chart tooltips ── */
+body.tcs-dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: var(--tcs-color-surface-elevated) !important;
+  border-color: var(--tcs-color-divider) !important;
+  color: var(--tcs-color-text-primary) !important;
+}
+
+/* ── Breadcrumb bar ── */
+body.tcs-dark .bg-\[\#FFFFFF\] {
+  background-color: var(--tcs-color-surface) !important;
+}
+
+body.tcs-dark .border-\[\#E5E5E5\] {
+  border-color: var(--tcs-color-divider) !important;
+}
+
+/* ── Green borders in dark mode (TCS Green) ── */
+body.tcs-dark .border-green-200\/60 {
+  border-color: rgba(33, 178, 75, 0.25) !important;
+}
+
+/* ── TCS Dark: Dashboard Page Background (tcs.com hero glow) ── */
+body.tcs-dark .dashboard-page {
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(36, 105, 188, 0.12) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 30% at 20% 110%,
+      rgba(36, 105, 188, 0.06) 0%,
+      transparent 50%
+    ),
+    var(--tcs-color-background);
+}
+
+/* ── TCS Dark: Stat Card Styling (tcs.com inspired with accent bar) ── */
+body.tcs-dark .stat-card {
+  position: relative;
+  background-color: var(--tcs-color-surface) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(36, 105, 188, 0.04) 0%,
+    rgba(19, 26, 36, 0) 60%
+  ) !important;
+  border: 1px solid var(--tcs-color-divider) !important;
+  border-radius: var(--tcs-radius-lg);
+  transition:
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+body.tcs-dark .stat-card::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--tcs-brand-blue) 0%,
+    var(--tcs-color-accent) 50%,
+    var(--tcs-color-accent-link-hover) 100%
+  ) !important;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+body.tcs-dark .stat-card:hover {
+  background-color: var(--tcs-color-surface-alt) !important;
+  border-color: rgba(36, 105, 188, 0.45) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(36, 105, 188, 0.18) inset;
+  transform: translateY(-3px);
+}
+
+/* ── TCS Dark: Table row hover ── */
+body.tcs-dark tr:hover td {
+  background-color: var(--tcs-color-accent-subtle);
+}
+
+/* ── TCS Dark: Badge / Tag styling ── */
+body.tcs-dark .bg-green-50,
+body.tcs-dark .bg-green-100 {
+  background-color: rgba(33, 178, 75, 0.12) !important;
+}
+
+body.tcs-dark .bg-red-50,
+body.tcs-dark .bg-red-100 {
+  background-color: rgba(228, 0, 43, 0.12) !important;
+}
+
+body.tcs-dark .bg-orange-50,
+body.tcs-dark .bg-orange-100 {
+  background-color: rgba(237, 110, 36, 0.12) !important;
+}
+
+body.tcs-dark .bg-yellow-50,
+body.tcs-dark .bg-yellow-100 {
+  background-color: rgba(245, 166, 35, 0.12) !important;
+}
+
+body.tcs-dark .bg-blue-50,
+body.tcs-dark .bg-blue-100 {
+  background-color: rgba(36, 105, 188, 0.12) !important;
+}
+
+/* ── TCS Dark: Tabs ── */
+body.tcs-dark [role="tablist"] {
+  background-color: var(--tcs-color-surface);
+  border-color: var(--tcs-color-divider);
+}
+
+body.tcs-dark [role="tab"][data-state="active"] {
+  background-color: var(--tcs-color-surface-alt);
+  color: var(--tcs-color-text-primary);
+  border-color: var(--tcs-brand-blue);
+  box-shadow: inset 0 -2px 0 0 var(--tcs-brand-blue);
+}
+
+body.tcs-dark [role="tab"]:hover:not([data-state="active"]) {
+  color: var(--tcs-color-accent-link-hover);
+  background-color: rgba(36, 105, 188, 0.06);
+}
+
+/* ── TCS Dark: Progress bar ── */
+body.tcs-dark .bg-primary\/20 {
+  background-color: rgba(36, 105, 188, 0.2) !important;
+}
+
+/* ────────────────────────────────────────────────────────────
+   TCS Dark — Additional tcs.com-inspired polish
+   ──────────────────────────────────────────────────────────── */
+
+/* PageHeader — hero treatment with TCS accent underline */
+body.tcs-dark .dashboard-page > div:first-child,
+body.tcs-dark [class*="PageHeader"],
+body.tcs-dark .page-header {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 105, 188, 0.06) 0%,
+    rgba(10, 14, 20, 0) 100%
+  );
+}
+
+/* Hero-style H1 weight matching tcs.com headings */
+body.tcs-dark h1 {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--tcs-color-text-primary) !important;
+}
+
+body.tcs-dark h2 {
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--tcs-color-text-primary) !important;
+}
+
+/* Separator after PageHeader — subtle blue accent line */
+body.tcs-dark [data-orientation="horizontal"][role="none"],
+body.tcs-dark hr {
+  background-color: var(--tcs-color-divider) !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(36, 105, 188, 0.6) 0%,
+    var(--tcs-color-divider) 25%,
+    var(--tcs-color-divider) 100%
+  ) !important;
+  border: none !important;
+  height: 1px !important;
+}
+
+/* Buttons — TCS pill treatment for primary/outline variants */
+body.tcs-dark button[class*="bg-primary"],
+body.tcs-dark .btn-primary {
+  background-color: var(--tcs-brand-blue) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(36, 105, 188, 0.6) !important;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease !important;
+}
+
+body.tcs-dark button[class*="bg-primary"]:hover,
+body.tcs-dark .btn-primary:hover {
+  background-color: var(--tcs-color-accent-cta-hover) !important;
+  box-shadow:
+    0 4px 16px rgba(36, 105, 188, 0.35),
+    0 0 0 1px rgba(36, 105, 188, 0.4) !important;
+}
+
+/* Outline & ghost buttons — refined TCS edge */
+body.tcs-dark button[class*="border-input"],
+body.tcs-dark button[class*="variant-outline"],
+body.tcs-dark .btn-outline {
+  background-color: var(--tcs-color-surface-alt) !important;
+  border-color: var(--tcs-color-divider-strong) !important;
+  color: var(--tcs-color-text-primary) !important;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease !important;
+}
+
+/* HOVER for outline buttons — bright, clearly visible.
+   Uses 22% blue tint + bright icon color so the gear icon never
+   blends with the topbar surface. */
+body.tcs-dark button[class*="border-input"]:hover,
+body.tcs-dark button[class*="variant-outline"]:hover,
+body.tcs-dark .btn-outline:hover,
+body.tcs-dark button[class*="border-input"][data-state="open"],
+body.tcs-dark button[class*="border-input"][aria-expanded="true"] {
+  border-color: var(--tcs-brand-blue) !important;
+  background-color: rgba(36, 105, 188, 0.28) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(36, 105, 188, 0.35) inset !important;
+}
+
+/* Force icon color inside outline buttons on hover (overrides currentColor inheritance) */
+body.tcs-dark button[class*="border-input"]:hover svg,
+body.tcs-dark button[class*="variant-outline"]:hover svg,
+body.tcs-dark button[class*="border-input"][data-state="open"] svg,
+body.tcs-dark button[class*="border-input"][aria-expanded="true"] svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+/* Ghost button hover (hamburger / utility buttons in header) */
+body.tcs-dark button.hover\:bg-accent:hover {
+  background-color: rgba(36, 105, 188, 0.22) !important;
+  color: #ffffff !important;
+}
+
+body.tcs-dark button.hover\:bg-accent:hover svg {
+  color: #ffffff !important;
+}
+
+/* Breadcrumb bar — TCS accent treatment */
+body.tcs-dark nav[aria-label="breadcrumb"],
+body.tcs-dark .breadcrumb,
+body.tcs-dark [data-testid="breadcrumb"] {
+  background-color: var(--tcs-color-surface) !important;
+  border-bottom: 1px solid var(--tcs-color-divider) !important;
+  position: relative;
+}
+
+body.tcs-dark nav[aria-label="breadcrumb"]::after,
+body.tcs-dark .breadcrumb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--tcs-brand-blue) 0%,
+    transparent 30%
+  );
+  opacity: 0.6;
+}
+
+/* Card top accent — Apply TCS gradient to all primary cards */
+body.tcs-dark .card[class*="elevated"],
+body.tcs-dark [data-testid="stat-card"] {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Icon badges — match TCS blue */
+body.tcs-dark [data-testid="icon-badge"][class*="primary"],
+body.tcs-dark .bg-primary\/10 {
+  background-color: rgba(36, 105, 188, 0.15) !important;
+  color: var(--tcs-color-accent-link-hover) !important;
+}
+
+/* Focus ring — TCS blue */
+body.tcs-dark *:focus-visible {
+  outline-color: var(--tcs-color-accent-focus) !important;
+}
+
+body.tcs-dark *:focus-visible {
+  --tw-ring-color: var(--tcs-color-accent-focus) !important;
+}
+
+/* Sidebar collapsed icon-only items — softer pill */
+body.tcs-dark aside .nav-item.rounded-xl {
+  border-radius: var(--tcs-radius-md) !important;
+}
+
+/* Dropdown menus — TCS surface treatment */
+body.tcs-dark [data-radix-dropdown-menu-content],
+body.tcs-dark [data-radix-popover-content],
+body.tcs-dark [data-radix-select-content] {
+  background-color: var(--tcs-color-surface-alt) !important;
+  border: 1px solid var(--tcs-color-divider-strong) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(36, 105, 188, 0.1) inset !important;
+}
+
+body.tcs-dark [data-radix-dropdown-menu-item]:hover,
+body.tcs-dark [data-radix-dropdown-menu-item][data-highlighted],
+body.tcs-dark [data-radix-select-item][data-highlighted] {
+  background-color: rgba(36, 105, 188, 0.18) !important;
+  color: var(--tcs-color-text-primary) !important;
+}
+
+/* Logout button — preserve red but soften for dark */
+body.tcs-dark .text-red-600 {
+  color: #fb7185 !important;
+}
+
+body.tcs-dark .hover\:bg-red-50:hover {
+  background-color: rgba(228, 0, 43, 0.12) !important;
+}
+
+body.tcs-dark .hover\:text-red-700:hover {
+  color: #f43f5e !important;
+}
+
+/* Tooltip — TCS elevated surface */
+body.tcs-dark [role="tooltip"],
+body.tcs-dark [data-radix-tooltip-content] {
+  background-color: var(--tcs-color-surface-elevated) !important;
+  color: var(--tcs-color-text-primary) !important;
+  border: 1px solid var(--tcs-color-divider-strong) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Border-left utility cleanup for dark */
+body.tcs-dark .border-l {
+  border-left-color: var(--tcs-color-divider) !important;
+}
+
+/* Loading spinner — TCS blue */
+body.tcs-dark .animate-spin {
+  border-top-color: var(--tcs-brand-blue) !important;
+}
+
+/* Skeleton / loading shimmer — flat surface tone (no blue tint) */
+body.tcs-dark .bg-muted,
+body.tcs-dark [class*="Skeleton"],
+body.tcs-dark .animate-pulse {
+  background-color: var(--tcs-color-surface-alt) !important;
+  background-image: none !important;
+}
+
+/* Form panels / containers — solid surface, no ambient gradient
+   (prevents inconsistent loading-area tone reported in dark mode) */
+body.tcs-dark form,
+body.tcs-dark .form-section,
+body.tcs-dark .form-panel,
+body.tcs-dark [data-testid*="form"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Inputs & form controls — solid TCS surface */
+body.tcs-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.tcs-dark textarea,
+body.tcs-dark select,
+body.tcs-dark [data-radix-select-trigger],
+body.tcs-dark [role="combobox"] {
+  background-color: var(--tcs-color-surface-alt) !important;
+  background-image: none !important;
+  border-color: var(--tcs-color-divider-strong) !important;
+  color: var(--tcs-color-text-primary) !important;
+}
+
+body.tcs-dark input::placeholder,
+body.tcs-dark textarea::placeholder {
+  color: var(--tcs-color-text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Toolbar / search bar in tables — match surface */
+body.tcs-dark .data-table-toolbar,
+body.tcs-dark [data-testid="data-table-toolbar"] {
+  background-color: transparent !important;
+}
+
+/* ── Print: privacy documents ────────────────────────────────────────
+   The Privacy Notice is a legal document users are entitled to keep, so the
+   Print button must produce the document itself rather than a screenshot of
+   the app behind a dimmed overlay. We hide the application root and the
+   modal chrome, then unwrap the dialog from its fixed, centred, height-capped
+   box so the full text flows across pages. ── */
+@media print {
+  #root {
+    display: none !important;
+  }
+
+  [data-radix-dialog-overlay] {
+    display: none !important;
+  }
+
+  [data-privacy-print-hide] {
+    display: none !important;
+  }
+
+  [data-privacy-print-root] {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  /* DialogContent wraps its children in a flex column with an inherited
+     max-height; both constraints have to go for the text to paginate. */
+  [data-privacy-print-root] > div {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  [data-privacy-scroll] {
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Keep headings with their content and avoid splitting tables mid-row. */
+  [data-privacy-scroll] section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-privacy-scroll] h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  [data-privacy-scroll] tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* =====================================================================
+   Chat Module — modern glass / soft-UI foundation
+   Shared surfaces used across the Knowledge Assistant chat, its admin,
+   the sign-in gate and every modal. Purely visual — no layout logic.
+   ===================================================================== */
+@layer components {
+  /* App shell background: soft, layered radial glow behind the whole module. */
+  .chat-shell-bg {
+    background:
+      radial-gradient(1100px 560px at 100% -12%, hsl(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(880px 520px at -8% 112%, hsl(var(--accent) / 0.12), transparent 58%),
+      radial-gradient(700px 420px at 50% 50%, hsl(var(--primary) / 0.03), transparent 70%),
+      hsl(var(--background));
+  }
+
+  /* Frosted translucent surface — headers, sidebars, chips, toolbars. */
+  .glass-surface {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-color: hsl(var(--border) / 0.6);
+  }
+
+  /* Soft, elevated card — role cards, welcome tiles, panels. */
+  .glass-card {
+    background: linear-gradient(180deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.72));
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.55);
+    box-shadow:
+      0 1px 2px hsl(var(--foreground) / 0.04),
+      0 10px 30px -16px hsl(var(--foreground) / 0.18);
+  }
+
+  /* Interactive lift on hover for glass cards / tiles. */
+  .glass-hover {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow:
+      0 2px 4px hsl(var(--foreground) / 0.05),
+      0 18px 44px -18px hsl(var(--primary) / 0.35);
+  }
+
+  /* Modal surface — applied on DialogContent for a frosted, floating modal. */
+  .glass-dialog {
+    background: linear-gradient(180deg, hsl(var(--card) / 0.94), hsl(var(--card) / 0.85)) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.55) !important;
+    box-shadow:
+      0 1px 0 hsl(var(--card) / 0.6) inset,
+      0 32px 80px -28px hsl(var(--foreground) / 0.45) !important;
+  }
+
+  /* Softer, blurred modal backdrop (paired with DialogOverlay override). */
+  .glass-overlay {
+    background: hsl(var(--foreground) / 0.28) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* Primary gradient accent for hero icons / send buttons. */
+  .glass-accent {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.78));
+    box-shadow: 0 8px 22px -10px hsl(var(--primary) / 0.65);
+  }
+}
+
+/* Costing charts — categorical palette, validated (CVD / normal-vision / lightness)
+   for both surfaces. Colours follow the entity in fixed order, never its rank. */
+.costing-viz {
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+}
+.dark .costing-viz {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+}

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCS AI Context Builder – Sitemap</title>
+  <script>
+    // Rewrite all /path links to use the current origin (works for any host/port).
+    // When opened via file://, shows a warning banner instead of broken links.
+    document.addEventListener("DOMContentLoaded", function () {
+      var isFile = window.location.protocol === "file:";
+      if (isFile) {
+        var banner = document.getElementById("file-warning");
+        if (banner) banner.style.display = "flex";
+        return;
+      }
+      var base = window.location.origin;
+      document.querySelectorAll("a[href^='/']").forEach(function (a) {
+        a.href = base + a.getAttribute("href");
+      });
+    });
+  </script>
+  <style>
+    :root {
+      --color-bg: #0f1117;
+      --color-surface: #1a1f2e;
+      --color-border: #2a2f3f;
+      --color-primary: #2469bc;
+      --color-primary-light: #4a8fd4;
+      --color-text: #e2e8f0;
+      --color-muted: #8892a4;
+      --color-admin: #f87171;
+      --color-engineer: #60a5fa;
+      --color-consumer: #34d399;
+      --color-service: #a78bfa;
+      --color-warning: #fbbf24;
+      --color-success: #10b981;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    a {
+      color: var(--color-primary-light);
+      text-decoration: none;
+    }
+    a:hover, a:focus {
+      text-decoration: underline;
+      outline: 2px solid var(--color-primary-light);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -999px;
+      left: 0;
+      background: var(--color-primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius) 0;
+      font-weight: 600;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 0; }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge-admin    { background: rgba(248,113,113,0.15); color: var(--color-admin);    border: 1px solid rgba(248,113,113,0.3); }
+    .badge-engineer { background: rgba(96,165,250,0.15);  color: var(--color-engineer); border: 1px solid rgba(96,165,250,0.3); }
+    .badge-consumer { background: rgba(52,211,153,0.15);  color: var(--color-consumer); border: 1px solid rgba(52,211,153,0.3); }
+    .badge-service  { background: rgba(167,139,250,0.15); color: var(--color-service);  border: 1px solid rgba(167,139,250,0.3); }
+    .badge-public   { background: rgba(251,191,36,0.15);  color: var(--color-warning);  border: 1px solid rgba(251,191,36,0.3); }
+    .badge-hidden   { background: rgba(100,116,139,0.15); color: #64748b;               border: 1px solid rgba(100,116,139,0.3); }
+    .badge-fullscreen { background: rgba(16,185,129,0.1); color: var(--color-success);  border: 1px solid rgba(16,185,129,0.3); }
+    .badge-dev      { background: rgba(100,116,139,0.1);  color: #94a3b8;               border: 1px solid rgba(100,116,139,0.2); font-style: italic; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    .route-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.875rem;
+    }
+
+    .route-table thead th {
+      background: rgba(36,105,188,0.08);
+      color: var(--color-muted);
+      text-align: left;
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .route-table tbody tr {
+      border-bottom: 1px solid var(--color-border);
+      transition: background 0.15s;
+    }
+    .route-table tbody tr:last-child { border-bottom: none; }
+    .route-table tbody tr:hover { background: rgba(36,105,188,0.05); }
+
+    .route-table td {
+      padding: 0.65rem 1rem;
+      vertical-align: middle;
+    }
+
+    .route-table td:first-child {
+      font-family: 'Consolas', 'Menlo', monospace;
+      font-size: 0.82rem;
+      color: var(--color-primary-light);
+      white-space: nowrap;
+    }
+
+    .roles-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .notes-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .page-name {
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    .section-note {
+      margin-top: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      background: rgba(251,191,36,0.06);
+      border-left: 3px solid var(--color-warning);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.5rem;
+      color: var(--color-muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- file:// warning — shown only when not served by a web server -->
+  <div id="file-warning" role="alert" style="display:none; align-items:flex-start; gap:0.75rem; background:#7c2d12; border:1px solid #c2410c; border-radius:8px; padding:1rem 1.25rem; max-width:1100px; margin:0 auto 1.5rem; font-size:0.875rem; color:#fed7aa;">
+    <span style="font-size:1.25rem; line-height:1;">⚠</span>
+    <div>
+      <strong style="color:#fff; display:block; margin-bottom:0.25rem;">Links will not work when opened from the file system.</strong>
+      This sitemap must be served by the application to work correctly. Start the app and open it at
+      <code style="background:rgba(0,0,0,0.3); padding:0.1rem 0.4rem; border-radius:4px;">http://&lt;host&gt;:&lt;port&gt;/sitemap.html</code>
+      — then all route links will resolve to the correct application URLs.
+    </div>
+  </div>
+
+  <header>
+    <h1>TCS AI Context Builder — Sitemap</h1>
+    <p>Complete route index for WCAG / vulnerability scanning. Includes all routes, role access requirements, layout type, and scanner notes.</p>
+    <p style="margin-top:0.4rem; color:#64748b; font-size:0.78rem;">Generated: <time datetime="2026-10-09">2026-10-09</time> · App: TCS AI Context Builder</p>
+
+    <nav class="legend" aria-label="Role badge legend">
+      <div class="legend-item"><span class="badge badge-admin">A</span> Admin only</div>
+      <div class="legend-item"><span class="badge badge-engineer">E</span> Engineer</div>
+      <div class="legend-item"><span class="badge badge-consumer">C</span> Consumer</div>
+      <div class="legend-item"><span class="badge badge-service">S</span> Service</div>
+      <div class="legend-item"><span class="badge badge-public">public</span> No auth required</div>
+      <div class="legend-item"><span class="badge badge-fullscreen">fullscreen</span> No nav shell (no AppLayout)</div>
+      <div class="legend-item"><span class="badge badge-hidden">hidden</span> Not shown in sidebar nav</div>
+      <div class="legend-item"><span class="badge badge-dev">dev</span> Dev/sandbox — may exclude</div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════════ AUTH -->
+    <section class="section" aria-labelledby="section-auth">
+      <div class="section-header">
+        <h2 id="section-auth">Auth</h2>
+      </div>
+      <table class="route-table" aria-label="Auth routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/login">/login</a></td>
+            <td class="page-name">Login</td>
+            <td><div class="roles-cell"><span class="badge badge-public">public</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/forgot-password">/forgot-password</a></td>
+            <td class="page-name">Forgot / Reset Password</td>
+            <td><div class="roles-cell"><span class="badge badge-public">public</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">no nav shell</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/403">/403</a></td>
+            <td class="page-name">Permission Denied</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">no nav shell</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ OVERVIEW -->
+    <section class="section" aria-labelledby="section-overview">
+      <div class="section-header">
+        <h2 id="section-overview">Overview</h2>
+      </div>
+      <table class="route-table" aria-label="Overview routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/">/</a></td>
+            <td class="page-name">Dashboard</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/quick-setup">/quick-setup</a></td>
+            <td class="page-name">Quick Setup</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/quick-setup-2">/quick-setup-2</a></td>
+            <td class="page-name">Quick Setup v2</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span><span class="badge badge-dev">dev</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ PROFILES -->
+    <section class="section" aria-labelledby="section-profiles">
+      <div class="section-header">
+        <h2 id="section-profiles">Profiles</h2>
+      </div>
+      <table class="route-table" aria-label="Profiles routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/test-dataset">/test-dataset</a></td>
+            <td class="page-name">Datasets</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span>/test-dataset/file/:fileId</span></td>
+            <td class="page-name">File Viewer</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors">/import-connectors</a></td>
+            <td class="page-name">Import Connectors</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-s3">/import-connectors/new-s3</a></td>
+            <td class="page-name">New S3 Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-gcs">/import-connectors/new-gcs</a></td>
+            <td class="page-name">New GCS Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-azure">/import-connectors/new-azure</a></td>
+            <td class="page-name">New Azure Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-fileshare">/import-connectors/new-fileshare</a></td>
+            <td class="page-name">New File Share Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-google-drive">/import-connectors/new-google-drive</a></td>
+            <td class="page-name">New Google Drive Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/import-connectors/new-file-upload">/import-connectors/new-file-upload</a></td>
+            <td class="page-name">New File Upload Connector</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers">/parsers</a></td>
+            <td class="page-name">Parser Profiles</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new">/parsers/new</a></td>
+            <td class="page-name">New Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new-azure">/parsers/new-azure</a></td>
+            <td class="page-name">New Azure Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new-google">/parsers/new-google</a></td>
+            <td class="page-name">New Google Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new-tesseract">/parsers/new-tesseract</a></td>
+            <td class="page-name">New Tesseract Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new-paddle">/parsers/new-paddle</a></td>
+            <td class="page-name">New Paddle Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/parsers/new-unstructured">/parsers/new-unstructured</a></td>
+            <td class="page-name">New Unstructured Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/document-analyzer">/document-analyzer</a></td>
+            <td class="page-name">Document Analyzer</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/textprocessing">/textprocessing</a></td>
+            <td class="page-name">Text Processing</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/chunking">/chunking</a></td>
+            <td class="page-name">Chunking</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/embedding">/embedding</a></td>
+            <td class="page-name">Embedding</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/entity-extraction">/entity-extraction</a></td>
+            <td class="page-name">Entity Extraction</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/classification">/classification</a></td>
+            <td class="page-name">Content Classification</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden when no classification capability is enabled</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/export">/export</a></td>
+            <td class="page-name">Export</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/profileevaluation">/profileevaluation</a></td>
+            <td class="page-name">Profile Evaluation</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ PIPELINES -->
+    <section class="section" aria-labelledby="section-pipelines">
+      <div class="section-header">
+        <h2 id="section-pipelines">Pipelines</h2>
+      </div>
+      <table class="route-table" aria-label="Pipeline routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/process-jobs">/process-jobs</a></td>
+            <td class="page-name">Pipeline &amp; Jobs</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/create-pipeline">/create-pipeline</a></td>
+            <td class="page-name">Vector Pipelines</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/pipeline-designer">/pipeline-designer</a></td>
+            <td class="page-name">Pipeline Designer</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/new-process-designer">/new-process-designer</a></td>
+            <td class="page-name">New Process Designer</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/workflow-designer">/workflow-designer</a></td>
+            <td class="page-name">Workflow List</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/workflow-designer/canvas">/workflow-designer/canvas</a></td>
+            <td class="page-name">Workflow Canvas</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">fullscreen</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/workflow-designer/runs">/workflow-designer/runs</a></td>
+            <td class="page-name">Workflow Runs</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="section-note">
+        ⚠ <strong>/pipeline-designer</strong> and <strong>/workflow-designer/canvas</strong> render ReactFlow SVG canvases — expect keyboard navigation and colour-contrast WCAG findings on the canvas elements.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ SEARCH -->
+    <section class="section" aria-labelledby="section-search">
+      <div class="section-header">
+        <h2 id="section-search">Search</h2>
+      </div>
+      <table class="route-table" aria-label="Search routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/api/manage-new">/api/manage-new</a></td>
+            <td class="page-name">API Administration</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen" style="background:rgba(96,165,250,0.1);color:#60a5fa;border-color:rgba(96,165,250,0.3);">canonical</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/api/manage-new/create">/api/manage-new/create</a></td>
+            <td class="page-name">Create API Form</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/api">/api</a></td>
+            <td class="page-name">API Administration (legacy)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/create-api">/create-api</a></td>
+            <td class="page-name">Create API (legacy)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/redesign-api">/redesign-api</a></td>
+            <td class="page-name">Redesign API (prototype)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span><span class="badge badge-dev">dev</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/api-logs">/api-logs</a></td>
+            <td class="page-name">API Logs</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/test-api">/test-api</a></td>
+            <td class="page-name">Test API</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/api-metrics">/api-metrics</a></td>
+            <td class="page-name">API Metrics</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">no nav entry</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/evaluation-metrics-new">/evaluation-metrics-new</a></td>
+            <td class="page-name">Evaluation Metrics</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen" style="background:rgba(96,165,250,0.1);color:#60a5fa;border-color:rgba(96,165,250,0.3);">canonical</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/evaluation-metrics">/evaluation-metrics</a></td>
+            <td class="page-name">Evaluation Metrics (legacy)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">hidden from nav</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/test-api-metrics">/test-api-metrics</a></td>
+            <td class="page-name">Test API Metrics</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">no nav entry</span><span class="badge badge-dev">dev</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ CHAT -->
+    <section class="section" aria-labelledby="section-chat">
+      <div class="section-header">
+        <h2 id="section-chat">Chat</h2>
+      </div>
+      <table class="route-table" aria-label="Chat routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/chat-with-ck">/chat-with-ck</a></td>
+            <td class="page-name">Knowledge Assistant</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/chat-with-ck/admin">/chat-with-ck/admin</a></td>
+            <td class="page-name">Chat Admin</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/rtg">/rtg</a></td>
+            <td class="page-name">Real-Time Grounding</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">no nav entry</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ GUARDRAILS -->
+    <section class="section" aria-labelledby="section-guardrails">
+      <div class="section-header">
+        <h2 id="section-guardrails">Guardrails</h2>
+      </div>
+      <table class="route-table" aria-label="Guardrails routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/guardrails">/guardrails</a></td>
+            <td class="page-name">→ Redirect to /guardrails/policies</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">redirect only</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/guardrails/policies">/guardrails/policies</a></td>
+            <td class="page-name">Policies List</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/guardrails/policies/new">/guardrails/policies/new</a></td>
+            <td class="page-name">Create Policy</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span>/guardrails/policies/:name/edit</span></td>
+            <td class="page-name">Edit Policy</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-dev">route param required</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/guardrails/test">/guardrails/test</a></td>
+            <td class="page-name">Test Policy</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/guardrails/events">/guardrails/events</a></td>
+            <td class="page-name">Guardrail Feed (Audit Events)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/guardrails/catalog-admin">/guardrails/catalog-admin</a></td>
+            <td class="page-name">Catalog Admin</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">tab only, no sidebar entry</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="section-note">
+        ⚠ All <strong>/guardrails/*</strong> routes require <strong>admin</strong> authentication. Scanner must use an admin session cookie or token.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ SYSTEM -->
+    <section class="section" aria-labelledby="section-system">
+      <div class="section-header">
+        <h2 id="section-system">System</h2>
+      </div>
+      <table class="route-table" aria-label="System routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/system-settings/health-report">/system-settings/health-report</a></td>
+            <td class="page-name">Health Check</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/system-settings/connectors">/system-settings/connectors</a></td>
+            <td class="page-name">Connectors</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/admin/users">/admin/users</a></td>
+            <td class="page-name">User Management</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/system-settings/admin">/system-settings/admin</a></td>
+            <td class="page-name">Admin Settings</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-hidden">no nav entry</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/costing">/costing</a></td>
+            <td class="page-name">Costing</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/help">/help</a></td>
+            <td class="page-name">Help Guide</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="/help-guide.html">/help-guide.html</a></td>
+            <td class="page-name">Help Guide (static HTML)</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-fullscreen">static file, no nav shell</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="section-note">
+        ⚠ All <strong>/system-settings/*</strong> and <strong>/admin/*</strong> routes require <strong>admin</strong> authentication. Scanner must use an admin session.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ DEV / SANDBOX -->
+    <section class="section" aria-labelledby="section-dev">
+      <div class="section-header">
+        <h2 id="section-dev">Dev / Sandbox (may exclude from scan)</h2>
+      </div>
+      <table class="route-table" aria-label="Dev and sandbox routes">
+        <thead>
+          <tr>
+            <th scope="col">URL</th>
+            <th scope="col">Page</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/test-page">/test-page</a></td>
+            <td class="page-name">Test Page</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-dev">dev sandbox</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/table-demo">/table-demo</a></td>
+            <td class="page-name">Material Table Demo</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span><span class="badge badge-consumer">C</span><span class="badge badge-service">S</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-dev">dev sandbox</span></div></td>
+          </tr>
+          <tr>
+            <td><a href="/test-parser">/test-parser</a></td>
+            <td class="page-name">Test Parser</td>
+            <td><div class="roles-cell"><span class="badge badge-admin">A</span><span class="badge badge-engineer">E</span></div></td>
+            <td><div class="notes-cell"><span class="badge badge-dev">dev tool</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ SCANNER NOTES -->
+    <section class="section" aria-labelledby="section-notes">
+      <div class="section-header">
+        <h2 id="section-notes">Scanner Notes</h2>
+      </div>
+      <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;">
+        <ol style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.75rem;font-size:0.875rem;color:#cbd5e1;">
+          <li><strong style="color:#fff;">Authentication:</strong> The app uses session-based auth (<code>/login</code>). Scanner must POST credentials and carry the session cookie for all authenticated routes. Admin credentials are required to reach <code>/guardrails/*</code>, <code>/system-settings/*</code>, and <code>/admin/*</code>.</li>
+          <li><strong style="color:#fff;">Dynamic route parameter:</strong> <code>/test-dataset/file/:fileId</code> requires a real file ID. Use a known ID from the Datasets page or seed one before scanning.</li>
+          <li><strong style="color:#fff;">Fullscreen pages (no AppLayout):</strong> 12 routes render without the nav shell — they will be missing the skip-to-content link, <code>&lt;nav&gt;</code> landmark, and breadcrumb. Flag these separately for structural WCAG findings (1.3.1, 2.4.1).</li>
+          <li><strong style="color:#fff;">ReactFlow canvases:</strong> <code>/pipeline-designer</code> and <code>/workflow-designer/canvas</code> are SVG-heavy. Expect WCAG contrast (1.4.3) and keyboard navigation (2.1.1) findings in the canvas area — these may be known/accepted gaps.</li>
+          <li><strong style="color:#fff;">Hidden / legacy routes:</strong> Routes marked <em>hidden from nav</em> are still accessible by direct URL. Include them in the scan to ensure they don't expose unguarded surfaces.</li>
+          <li><strong style="color:#fff;">SPA routing:</strong> The app uses <code>wouter</code> (client-side routing). Scanner must execute JavaScript — static HTML crawlers will not discover routes. Use a headless-browser scanner (Axe + Playwright, OWASP ZAP with Ajax Spider, or Lighthouse CI).</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>TCS AI Context Builder</span>
+    <span>Sitemap v1.0 · 2026-07-06</span>
+  </footer>
+
+</body>
+</html>

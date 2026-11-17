@@ -1,0 +1,165 @@
+/**
+ * ContextCraft CSS Design Tokens
+ *
+ * Extends the base shadcn/ui CSS variables in index.css with additional
+ * semantic tokens specific to the ContextCraft platform.
+ *
+ * Imported by index.css — do not import directly in components.
+ */
+
+:root {
+  /* Status colors (additions to shadcn base) */
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --info: 199 89% 48%;
+  --info-foreground: 0 0% 100%;
+
+  /* Pipeline stage colors */
+  --stage-ingest: 217 91% 60%;
+  --stage-parse: 262 83% 58%;
+  --stage-textprocess: 43 96% 56%;
+  --stage-chunk: 32 95% 56%;
+  --stage-embed: 142 71% 45%;
+  --stage-export: 0 72% 51%;
+
+  /* Status badge colors */
+  --status-running: 217 91% 60%;
+  --status-success: 142 71% 45%;
+  --status-failed: 0 72% 51%;
+  --status-pending: 43 96% 56%;
+  --status-idle: 220 9% 46%;
+
+  /* Surface elevations (light) */
+  --surface-0: 0 0% 100%;       /* base background */
+  --surface-1: 220 14% 96%;     /* cards, panels */
+  --surface-2: 220 13% 91%;     /* hover, selected */
+  --surface-3: 216 12% 84%;     /* borders, dividers */
+
+  /* Spacing scale (CSS custom properties for non-Tailwind contexts) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Animation durations */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-overlay: 1040;
+  --z-modal: 1060;
+  --z-popover: 1080;
+  --z-toast: 1100;
+  --z-tooltip: 1200;
+
+  /* Responsive root scale — rem-based Tailwind sizes follow this */
+  --app-root-size: clamp(15px, 14px + 0.25vw, 16px);
+
+  /* Elevation & shape (defaults — Horizon overrides below) */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-input: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-button: 0 2px 8px rgba(37, 99, 235, 0.2);
+  --radius-card: var(--radius);
+  --radius-input: calc(var(--radius) - 2px);
+  --icon-stroke: 1.75;
+}
+
+/* Laptop / tablet viewports — slightly larger base for readability */
+@media (max-width: 1536px) {
+  :root {
+    --app-root-size: clamp(15px, 14px + 0.35vw, 16px);
+  }
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --app-root-size: clamp(15px, 14.5px + 0.45vw, 16px);
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --app-root-size: 16px;
+  }
+}
+
+/* Dark mode overrides for custom tokens */
+.dark {
+  --surface-0: 222 47% 11%;
+  --surface-1: 222 47% 14%;
+  --surface-2: 222 47% 18%;
+  --surface-3: 222 47% 24%;
+
+  --status-idle: 220 9% 60%;
+}
+
+/* TCS Dark theme overrides — synced with theme/tcs-dark-theme/theme.css */
+html.dark.tcs-dark,
+body[data-theme="tcs-dark"] {
+  --background: 210 29% 6%;
+  --foreground: 210 33% 96%;
+  --card: 215 29% 11%;
+  --card-foreground: 210 33% 96%;
+  --popover: 215 29% 11%;
+  --popover-foreground: 210 33% 96%;
+  --primary: 214 68% 44%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 26% 15%;
+  --secondary-foreground: 210 25% 90%;
+  --muted: 215 26% 15%;
+  --muted-foreground: 215 16% 65%;
+  --accent: 214 50% 18%;
+  --accent-foreground: 214 90% 75%;
+  --destructive: 350 85% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 28% 17%;
+  --input: 215 26% 15%;
+  --ring: 214 68% 44%;
+  --success: 142 71% 42%;
+  --warning: 38 92% 52%;
+  --sidebar-background: 210 29% 6%;
+  --sidebar-foreground: 210 33% 96%;
+  --sidebar-primary: 214 68% 44%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 215 26% 15%;
+  --sidebar-accent-foreground: 210 33% 96%;
+  --sidebar-border: 215 28% 17%;
+  --sidebar-ring: 214 68% 44%;
+
+  --surface-0: 210 29% 6%;
+  --surface-1: 215 29% 11%;
+  --surface-2: 215 26% 15%;
+  --surface-3: 215 28% 17%;
+  --status-idle: 215 16% 55%;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-input: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Horizon UI theme overrides */
+[data-theme="horizon-ui"] {
+  --surface-0: 222 83% 98%;   /* #F4F7FE */
+  --surface-1: 0 0% 100%;     /* #FFFFFF — cards */
+  --surface-2: 224 47% 95%;   /* #EFF3FA — hover/selected */
+  --surface-3: 224 44% 88%;   /* #E0E5F2 — borders */
+
+  --shadow-card: 0px 18px 40px rgba(112, 144, 176, 0.12);
+  --shadow-card-hover: 0px 24px 48px rgba(112, 144, 176, 0.2);
+  --shadow-input: 0px 2px 8px rgba(112, 144, 176, 0.08);
+  --shadow-button: 0px 4px 16px rgba(67, 24, 255, 0.3);
+  --radius-card: 16px;
+  --radius-input: 12px;
+}

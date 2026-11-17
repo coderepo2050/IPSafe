@@ -1,0 +1,566 @@
+/* TCS Brand Typography - Using System Fonts for Better Performance */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* TCS Font Fallback - Clean, modern sans-serif stack */
+:root {
+  --tcs-font-family:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+/* TCS Dark Theme — Colors from TCS Brand Guidelines */
+:root {
+  color-scheme: dark;
+
+  /* ── TCS Brand Primary Palette ── */
+  --tcs-brand-white: #ffffff;
+  --tcs-brand-blue: #2469bc;
+  --tcs-brand-navy: #0b1f3f;
+
+  /* ── TCS Brand Secondary Palette ── */
+  --tcs-brand-green: #21b24b;
+  --tcs-brand-yellow: #f5a623;
+  --tcs-brand-red: #e4002b;
+  --tcs-brand-orange: #ed6e24;
+
+  /* ── Core Backgrounds ── */
+  --tcs-color-background: #0a0e14;
+  --tcs-color-surface: #131a24;
+  --tcs-color-surface-alt: #1b2433;
+  --tcs-color-surface-elevated: #1f2937;
+
+  /* ── Text ── */
+  --tcs-color-text-primary: #f0f4f8;
+  --tcs-color-text-secondary: #94a3b8;
+  --tcs-color-text-muted: #64748b;
+  --tcs-color-text-soft: #cbd5e1;
+  --tcs-color-text-disabled: #475569;
+
+  /* ── Accent Blues (primary accent) ── */
+  --tcs-color-accent: #3b82f6;
+  --tcs-color-accent-cta: #2469bc;
+  --tcs-color-accent-cta-hover: #1d5ba0;
+  --tcs-color-accent-link-hover: #60a5fa;
+  --tcs-color-accent-focus: #93c5fd;
+  --tcs-color-accent-subtle: rgba(36, 105, 188, 0.12);
+  --tcs-color-accent-glow: rgba(59, 130, 246, 0.25);
+
+  /* ── Borders / Dividers ── */
+  --tcs-color-divider: #1e293b;
+  --tcs-color-divider-strong: #334155;
+  --tcs-color-focus: #93c5fd;
+
+  /* ── Status (using TCS brand secondaries) ── */
+  --tcs-color-success: #21b24b;
+  --tcs-color-warning: #f5a623;
+  --tcs-color-error: #e4002b;
+  --tcs-color-error-text: #fb7185;
+  --tcs-color-info: #3b82f6;
+
+  /* ── Spacing ── */
+  --tcs-space-xs: 0.25rem;
+  --tcs-space-sm: 0.5rem;
+  --tcs-space-md: 1rem;
+  --tcs-space-lg: 2rem;
+
+  /* ── Typography ── */
+  --tcs-font-body: var(--tcs-font-family);
+  --tcs-font-heading: var(--tcs-font-family);
+
+  /* ── Border Radius ── */
+  --tcs-radius-sm: 0.375rem;
+  --tcs-radius-md: 0.5rem;
+  --tcs-radius-lg: 0.75rem;
+  --tcs-radius-xl: 1rem;
+}
+
+body[data-theme="tcs-dark"],
+body.tcs-dark,
+.tcs-dark-scope {
+  background-color: var(--tcs-color-background);
+  color: var(--tcs-color-text-primary);
+  font-family: var(--tcs-font-body);
+}
+
+/* ============================================
+   TCS Header — tcs.com dark nav pattern
+   ============================================ */
+.tcs-header {
+  background-color: var(--tcs-color-background);
+  border-bottom: 1px solid var(--tcs-color-divider);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.tcs-header__accent-bar {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--tcs-brand-blue) 0%,
+    var(--tcs-color-accent) 50%,
+    var(--tcs-color-accent-link-hover) 100%
+  );
+  width: 100%;
+  box-shadow: 0 1px 6px rgba(36, 105, 188, 0.4);
+}
+
+.tcs-header__container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 1rem;
+}
+
+.tcs-header__left,
+.tcs-header__center,
+.tcs-header__right {
+  display: flex;
+  align-items: center;
+}
+
+.tcs-header__left {
+  flex: 0 0 auto;
+}
+
+.tcs-header__right {
+  flex: 0 0 auto;
+}
+
+.tcs-header__center {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0 1.5rem;
+}
+
+.tcs-header__brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  padding: 0.25rem 0;
+  border-radius: var(--tcs-radius-sm);
+}
+
+.tcs-header__brand:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.tcs-header__brand:focus-visible {
+  outline: 2px solid var(--tcs-color-accent-focus);
+  outline-offset: 4px;
+}
+
+/* Brand logos — match tcs.com proportions (substantial, prominent) */
+.tcs-header__brand-image {
+  height: 52px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.15));
+}
+
+.tcs-header__brand-image--tata {
+  height: 54px;
+}
+
+/* ============================================
+   TCS Footer — tcs.com dark footer pattern
+   ============================================ */
+.tcs-footer {
+  background-color: var(--tcs-color-background);
+  border-top: 1px solid var(--tcs-color-divider);
+  color: var(--tcs-color-text-primary);
+  position: relative;
+  z-index: 10;
+}
+
+.tcs-footer__accent-bar {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--tcs-brand-blue) 0%,
+    var(--tcs-color-accent) 50%,
+    var(--tcs-color-accent-link-hover) 100%
+  );
+  width: 100%;
+  box-shadow: 0 -1px 6px rgba(36, 105, 188, 0.4);
+}
+
+.tcs-footer__container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+}
+
+.tcs-footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 48px;
+}
+
+.tcs-footer__left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.tcs-footer__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.tcs-footer__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.tcs-footer__brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  padding: 0.5rem;
+}
+
+.tcs-footer__brand:hover {
+  opacity: 0.85;
+}
+
+.tcs-footer__brand:focus-visible {
+  outline: 2px solid var(--tcs-color-accent-focus);
+  outline-offset: 4px;
+}
+
+.tcs-footer__brand-image {
+  height: 40px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.15));
+}
+
+.tcs-footer__brand-image--tata {
+  height: 44px;
+}
+
+.tcs-footer__copyright {
+  text-align: center;
+  flex: 1;
+}
+
+.tcs-footer__copyright p {
+  font-size: 0.875rem;
+  color: var(--tcs-color-text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tcs-footer__copyright-text {
+  margin-top: 0.25rem !important;
+  font-size: 0.75rem;
+  color: var(--tcs-color-text-secondary);
+}
+
+/* ============================================
+   TCS Card & Surface Styles
+   ============================================ */
+.tcs-dark-scope .tcs-card,
+body.tcs-dark .tcs-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-lg);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body.tcs-dark .tcs-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* TCS Stat Card — top accent gradient */
+body.tcs-dark .dashboard-stat-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+}
+
+body.tcs-dark .dashboard-stat-card::before {
+  background: linear-gradient(90deg, var(--tcs-brand-blue) 0%, var(--tcs-color-accent) 100%) !important;
+}
+
+body.tcs-dark .dashboard-stat-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* TCS Buttons — pill-shaped CTAs matching tcs.com */
+body.tcs-dark .tcs-btn-primary {
+  background-color: var(--tcs-brand-blue);
+  color: var(--tcs-brand-white);
+  border-radius: 6.25rem;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-family: var(--tcs-font-family);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: 0.03125rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+body.tcs-dark .tcs-btn-primary:hover {
+  background-color: var(--tcs-color-accent-cta-hover);
+  box-shadow: 0 4px 12px var(--tcs-color-accent-glow);
+}
+
+body.tcs-dark .tcs-btn-primary:focus-visible {
+  outline: 2px solid var(--tcs-color-accent-focus);
+  outline-offset: 2px;
+}
+
+body.tcs-dark .tcs-btn-primary:disabled {
+  background-color: var(--tcs-color-text-disabled);
+  cursor: not-allowed;
+}
+
+body.tcs-dark .tcs-btn-secondary {
+  background: transparent;
+  color: var(--tcs-color-text-primary);
+  border: 1.5px solid var(--tcs-color-divider-strong);
+  border-radius: 6.25rem;
+  padding: 0.75rem 2rem;
+  font-family: var(--tcs-font-family);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: 0.03125rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+body.tcs-dark .tcs-btn-secondary:hover {
+  border-color: var(--tcs-color-accent);
+  background-color: var(--tcs-color-accent-subtle);
+  color: var(--tcs-color-accent-link-hover);
+}
+
+/* TCS Typography helpers */
+body.tcs-dark .tcs-heading {
+  font-weight: 500;
+  letter-spacing: 0.03125rem;
+}
+
+body.tcs-dark .tcs-label {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+body.tcs-dark .tcs-body {
+  font-weight: 400;
+  line-height: 2rem;
+  letter-spacing: 0.03125rem;
+}
+
+/* ============================================
+   Responsive Design — tcs.com breakpoints
+   ============================================ */
+@media (max-width: 599px) {
+  .tcs-header__container {
+    padding: 0.5rem 1rem;
+    min-height: 60px;
+  }
+
+  .tcs-header__brand-image {
+    height: 38px;
+  }
+
+  .tcs-header__brand-image--tata {
+    height: 40px;
+  }
+
+  .tcs-footer__container {
+    padding: 1.5rem 1rem;
+  }
+
+  .tcs-footer__content {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .tcs-footer__left,
+  .tcs-footer__center,
+  .tcs-footer__right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tcs-footer__brand-image {
+    height: 32px;
+  }
+
+  .tcs-footer__brand-image--tata {
+    height: 36px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1199px) {
+  .tcs-header__container {
+    padding: 0.5rem 1.5rem;
+    min-height: 68px;
+  }
+
+  .tcs-header__brand-image {
+    height: 46px;
+  }
+
+  .tcs-header__brand-image--tata {
+    height: 48px;
+  }
+}
+
+/* ============================================
+   TCS Hero Heading — matches tcs.com 
+   "Cutting edge solutions" headline treatment
+   ============================================ */
+.tcs-dark-scope .tcs-hero-heading,
+body.tcs-dark .tcs-hero-heading {
+  font-family: var(--tcs-font-family);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--tcs-color-text-primary);
+  margin: 0 0 1.5rem 0;
+}
+
+/* TCS Eyebrow label — small uppercase tag above headings */
+.tcs-dark-scope .tcs-eyebrow,
+body.tcs-dark .tcs-eyebrow {
+  display: inline-block;
+  font-family: var(--tcs-font-family);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tcs-color-accent-link-hover);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: rgba(36, 105, 188, 0.12);
+  border: 1px solid rgba(36, 105, 188, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================
+   TCS Content Card — tcs.com "Industries/Services/Products" pattern
+   Dark charcoal card with subtle hover lift
+   ============================================ */
+.tcs-dark-scope .tcs-content-card,
+body.tcs-dark .tcs-content-card {
+  background-color: var(--tcs-color-surface);
+  border: 1px solid var(--tcs-color-divider);
+  border-radius: var(--tcs-radius-lg);
+  overflow: hidden;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body.tcs-dark .tcs-content-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: rgba(36, 105, 188, 0.45);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(36, 105, 188, 0.2) inset;
+}
+
+/* TCS Circular CTA — the signature blue arrow button on tcs.com cards */
+.tcs-dark-scope .tcs-circular-cta,
+body.tcs-dark .tcs-circular-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background-color: var(--tcs-brand-blue);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(36, 105, 188, 0.4);
+}
+
+body.tcs-dark .tcs-circular-cta:hover {
+  background-color: var(--tcs-color-accent-cta-hover);
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(36, 105, 188, 0.55);
+}
+
+/* ============================================
+   TCS Header — refined brand polish & active link state
+   ============================================ */
+.tcs-header {
+  background-color: var(--tcs-color-background);
+  background-image: linear-gradient(
+    180deg,
+    rgba(36, 105, 188, 0.04) 0%,
+    rgba(10, 14, 20, 0) 100%
+  );
+}
+
+/* Footer text alignment improvements */
+.tcs-footer__copyright p {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* TCS Section divider — used to separate page sections */
+.tcs-dark-scope .tcs-section-divider,
+body.tcs-dark .tcs-section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--tcs-color-divider-strong) 20%,
+    var(--tcs-color-divider-strong) 80%,
+    transparent 100%
+  );
+  border: none;
+  margin: 2rem 0;
+}
+
+/* ============================================
+   Print / focus accessibility refinements
+   ============================================ */
+body.tcs-dark :focus-visible {
+  outline: 2px solid var(--tcs-color-accent-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

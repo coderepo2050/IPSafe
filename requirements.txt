@@ -1,0 +1,146 @@
+# =============================================================================
+# ContextCraft / AI Context Builder - Frontend (React 18 SPA + Express BFF)
+# Dependency requirements and inventory
+# =============================================================================
+# Generated 2026-11-13 from package.json + package-lock.json (resolved versions).
+#
+# This is a Node.js project: it is NOT installed with pip. Install with:
+#     npm ci
+# package.json and package-lock.json remain the authoritative manifests; this
+# file is the reviewable inventory for the IP Safe SAST/CVE audit. Regenerate it
+# whenever package-lock.json changes.
+#
+# Format: <package>==<resolved version>  # declared <range in package.json>  <purpose>
+# Security status when generated: npm audit = 0 vulnerabilities.
+# Fix tracking: SAST_CVE_Mitigation_Tracker.xlsx
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Runtime platform
+# -----------------------------------------------------------------------------
+# node     ^22.12.0 || >=24.0.0  standard = Node 24 LTS (.nvmrc). Node 23 is EOL and
+#                                   excluded (CVE fix FE-04, CVE-2025-23084).
+# npm      the version bundled with Node 22/24. Always use `npm ci`; never --force
+#          or --legacy-peer-deps.
+# Browser  Chrome/Edge 107+, Firefox 104+, Safari 16+ (Vite 7 default build target).
+
+# -----------------------------------------------------------------------------
+# 2. Production dependencies (65): client bundle and/or Express BFF runtime
+# -----------------------------------------------------------------------------
+@aws-sdk/client-bedrock-runtime==3.1034.0  # declared ^3.1034.0  BFF: Amazon Bedrock LLM calls (Chat with CK)
+@emotion/react==11.14.0                    # declared ^11.14.0   peer of @mui/material (CSS-in-JS runtime)
+@emotion/styled==11.14.1                   # declared ^11.14.1   peer of @mui/material
+@hookform/resolvers==5.9.2                 # declared ^5.9.2     zod <-> react-hook-form integration  [moved with zod 4, FE-06c]
+@mui/material==7.3.4                       # declared ^7.3.4     Material UI theme provider and components
+@radix-ui/react-accordion==1.2.4           # declared ^1.2.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-alert-dialog==1.1.7        # declared ^1.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-aspect-ratio==1.1.3        # declared ^1.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-avatar==1.1.4              # declared ^1.1.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-checkbox==1.1.5            # declared ^1.1.5     headless UI primitives behind shadcn/ui
+@radix-ui/react-collapsible==1.1.4         # declared ^1.1.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-context-menu==2.2.7        # declared ^2.2.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-dialog==1.1.7              # declared ^1.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-dropdown-menu==2.1.7       # declared ^2.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-hover-card==1.1.7          # declared ^1.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-label==2.1.3               # declared ^2.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-menubar==1.1.7             # declared ^1.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-navigation-menu==1.2.6     # declared ^1.2.6     headless UI primitives behind shadcn/ui
+@radix-ui/react-popover==1.1.7             # declared ^1.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-progress==1.1.3            # declared ^1.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-radio-group==1.2.4         # declared ^1.2.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-scroll-area==1.2.4         # declared ^1.2.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-select==2.1.7              # declared ^2.1.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-separator==1.1.3           # declared ^1.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-slider==1.2.4              # declared ^1.2.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-slot==1.2.0                # declared ^1.2.0     headless UI primitives behind shadcn/ui
+@radix-ui/react-switch==1.1.4              # declared ^1.1.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-tabs==1.1.4                # declared ^1.1.4     headless UI primitives behind shadcn/ui
+@radix-ui/react-toast==1.2.7               # declared ^1.2.7     headless UI primitives behind shadcn/ui
+@radix-ui/react-toggle==1.1.3              # declared ^1.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-toggle-group==1.1.3        # declared ^1.1.3     headless UI primitives behind shadcn/ui
+@radix-ui/react-tooltip==1.2.0             # declared ^1.2.0     headless UI primitives behind shadcn/ui
+@tanstack/react-query==5.60.5              # declared ^5.60.5    server-state fetching and caching
+class-variance-authority==0.7.1            # declared ^0.7.1     component style variants (shadcn/ui)
+clsx==2.1.1                                # declared ^2.1.1     conditional class names
+cmdk==1.1.1                                # declared ^1.1.1     command palette (shadcn/ui Command)
+cross-env==10.0.0                          # declared ^10.0.0    cross-platform env vars in npm scripts
+date-fns==3.6.0                            # declared ^3.6.0     date formatting
+dotenv==17.2.2                             # declared ^17.2.2    BFF: loads .env
+drizzle-orm==0.45.2                        # declared ^0.45.2    BFF: PostgreSQL ORM
+drizzle-zod==0.8.3                         # declared ^0.8.3     zod schemas from Drizzle tables  [moved with zod 4, FE-06c]
+embla-carousel-react==8.6.0                # declared ^8.6.0     carousel (shadcn/ui)
+express==4.22.3                            # declared ^4.21.2    BFF HTTP server
+express-rate-limit==7.5.1                  # declared ^7.5.1     BFF: rate limiting (login, LLM, global)
+framer-motion==11.13.1                     # declared ^11.13.1   UI animation
+helmet==8.3.0                              # declared ^8.3.0     BFF: security headers (CSP, HSTS, nosniff)
+http-proxy-middleware==3.0.7               # declared ^3.0.5     BFF: same-origin /backend proxy to FastAPI
+input-otp==1.4.2                           # declared ^1.4.2     OTP input (shadcn/ui)
+lucide-react==0.453.0                      # declared ^0.453.0   icon set
+postgres==3.4.7                            # declared ^3.4.7     BFF: PostgreSQL driver (postgres.js)
+react==18.3.1                              # declared ^18.3.1    UI framework
+react-day-picker==8.10.1                   # declared ^8.10.1    date picker (shadcn/ui Calendar)
+react-dom==18.3.1                          # declared ^18.3.1    React DOM renderer
+react-hook-form==7.55.0                    # declared ^7.55.0    forms
+react-pdf==10.4.1                          # declared ^10.4.1    PDF document viewer
+react-resizable-panels==2.1.7              # declared ^2.1.7     resizable layout panels
+reactflow==11.11.4                         # declared ^11.11.4   pipeline / workflow designer canvas
+recharts==2.15.2                           # declared ^2.15.2    charts (dashboards, costing)
+tailwind-merge==2.6.0                      # declared ^2.6.0     Tailwind class merging (cn())
+tailwindcss-animate==1.0.7                 # declared ^1.0.7     Tailwind animation utilities
+undici==7.30.2                             # declared ^7.30.1    BFF: HTTP client for backend calls  [CVE fix FE-06a]
+vaul==1.1.2                                # declared ^1.1.2     drawer (shadcn/ui)
+wouter==3.3.5                              # declared ^3.3.5     client-side routing
+zod==4.6.7                                 # declared ^4.6.7     schema validation (client + BFF)  [CVE fix FE-06c, was 3.x]
+zustand==5.0.12                            # declared ^5.0.12    client state stores
+
+# -----------------------------------------------------------------------------
+# 3. Development / build dependencies (15): not shipped to browsers
+# -----------------------------------------------------------------------------
+@replit/vite-plugin-cartographer==0.3.0  # declared ^0.3.0    Vite dev plugin (loaded only on Replit)
+@tailwindcss/typography==0.5.20          # declared ^0.5.15   Tailwind prose plugin
+@types/express==4.17.21                  # declared 4.17.21   TypeScript types (pinned to Express 4 line)
+@types/node==20.19.43                    # declared 20.19.43  TypeScript types (20.19+ line, Vite 7 peer)
+@types/react==18.3.12                    # declared ^18.3.11  TypeScript types
+@types/react-dom==18.3.1                 # declared ^18.3.1   TypeScript types
+@vitejs/plugin-react==4.7.0              # declared ^4.3.2    Vite React plugin
+autoprefixer==10.4.20                    # declared ^10.4.20  PostCSS vendor prefixes
+drizzle-kit==0.31.11                     # declared ^0.31.11  DB migration CLI (db:* scripts)  [CVE fix FE-06b, was 0.18.1]
+esbuild==0.28.2                          # declared ^0.28.2   bundles the BFF (npm run build)  [CVE fix FE-05, was 0.25.0]
+postcss==8.5.29                          # declared ^8.4.47   CSS pipeline
+tailwindcss==3.4.19                      # declared ^3.4.17   CSS framework (v3, via PostCSS)
+tsx==4.23.15                             # declared ^4.19.1   runs the TypeScript server and tests
+typescript==5.6.3                        # declared 5.6.3     type checking (npm run check)
+vite==7.3.8                              # declared ^7.3.7    dev server and client build  [CVE fix FE-01, was 5.4.x]
+
+# -----------------------------------------------------------------------------
+# 4. Security overrides (forced transitive versions, package.json "overrides")
+# -----------------------------------------------------------------------------
+# postcss-selector-parser==7.1.7  exact pin; CVE fix FE-02 (GHSA-RJ75-HQRM-R3GF).
+#                                     Keep exact: ^7.1.7 resolves to 7.2.0, which changes built CSS.
+# qs ^6.16.0                       express / body-parser transitive; patched floor.
+# @esbuild-kit/core-utils > esbuild ^0.25.12
+#                                     drizzle-kit loader; removes esbuild 0.18.x (FE-06b).
+#
+# Accepted transitive: braces==3.0.3 (GHSA-VFJ7-8CJW-P6XM). No patched release
+# exists (3.0.3 is the latest); reached only via micromatch/chokidar with static
+# patterns. Risk-accepted as FE-03; add an override to >=3.0.4 once published.
+
+# -----------------------------------------------------------------------------
+# 5. Removed 2026-11-13: declared but never imported (attack-surface reduction, FE-09)
+# -----------------------------------------------------------------------------
+# @jridgewell/trace-mapping, @neondatabase/serverless, @octokit/rest,
+# connect-pg-simple, express-session, memorystore, next-themes, passport,
+# passport-local, react-icons, tw-animate-css, ws, bufferutil (optional),
+# @tailwindcss/vite, @types/connect-pg-simple, @types/express-session,
+# @types/passport, @types/passport-local, @types/ws, @types/pg
+
+# -----------------------------------------------------------------------------
+# 6. External services / infrastructure (not npm; owned outside this repo)
+# -----------------------------------------------------------------------------
+# PostgreSQL 15.x, latest minor   DATABASE_URL, CHAT_DATABASE_URL. Confirm the exact
+#                                 minor with the DB owner (SELECT version();).
+# FastAPI backend                 EXTERNAL_API_BASE_URL / BACKEND_URL
+# Ollama (optional)               OLLAMA_URL
+# Amazon Bedrock (optional)       BEDROCK_AWS_* credentials from the secret store
+# TLS                             terminated at the ingress, or TLS_CERT_PATH + TLS_KEY_PATH
+# Configuration reference: .env.example (placeholders only)

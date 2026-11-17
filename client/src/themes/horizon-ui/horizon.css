@@ -1,0 +1,1424 @@
+/*
+ * Horizon UI Theme — CSS Variables & Component Overrides
+ *
+ * All rules in this file are scoped to  .horizon-ui  (set on <html>).
+ * This file is imported ONLY inside theme-provider.tsx and does NOT
+ * affect Light, Material UI, or TCS Dark themes.
+ *
+ * Design reference: horizon-ui.com/horizon-ui-chakra
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. CSS custom properties (shadcn/ui Tailwind token overrides)
+      Using html.horizon-ui (specificity 0,1,1) to beat index.css
+      :root (specificity 0,1,0) regardless of cascade order.
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui {
+  /* shadcn/ui color tokens — HSL values */
+  --background:             222 83% 98%;   /* #F4F7FE — correct saturation */
+  --foreground:             226 50% 31%;   /* #2B3674 */
+  --card:                   0 0% 100%;
+  --card-foreground:        226 50% 31%;
+  --popover:                0 0% 100%;
+  --popover-foreground:     226 50% 31%;
+  --primary:                252 100% 55%;  /* #4318FF */
+  --primary-foreground:     0 0% 100%;
+  --secondary:              200 100% 70%;  /* #6AD2FF */
+  --secondary-foreground:   226 50% 31%;
+  --muted:                  220 40% 95%;
+  --muted-foreground:       228 25% 44%;   /* #5A6496 — darkened for readability */
+  --accent:                 252 100% 97%;
+  --accent-foreground:      252 100% 55%;
+  --destructive:            4 79% 63%;     /* #EE5D50 */
+  --destructive-foreground: 0 0% 100%;
+  --border:                 224 44% 88%;   /* #E0E5F2 */
+  --input:                  224 44% 88%;
+  --ring:                   252 100% 55%;
+  --success:                145 96% 41%;   /* #05CD44 */
+  --warning:                48 100% 50%;   /* #FFCE20 */
+
+  /* Sidebar — Horizon FREE white style */
+  --sidebar-background:         0 0% 100%;        /* #FFFFFF */
+  --sidebar-foreground:         226 44% 30%;      /* #2D3868 — darkened */
+  --sidebar-primary:            252 100% 55%;     /* #4318FF — icon box bg */
+  --sidebar-primary-foreground: 0 0% 100%;        /* #FFFFFF — icon color */
+  --sidebar-accent:             252 100% 97%;     /* very light purple hover */
+  --sidebar-accent-foreground:  252 100% 55%;     /* #4318FF */
+  --sidebar-border:             224 44% 88%;      /* #E0E5F2 */
+  --sidebar-ring:               252 100% 55%;     /* #4318FF */
+
+  /* Shape & font */
+  --radius: 16px;
+  --font-sans: "DM Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. Google Fonts — DM Sans (loaded lazily)
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui {
+  font-family: var(--font-sans);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. Page / body background — aggressive override
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui {
+  background-color: #F4F7FE !important;
+}
+
+html.horizon-ui body {
+  background-color: #F4F7FE !important;
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+
+html.horizon-ui #root {
+  background-color: #F4F7FE !important;
+}
+
+/* Main content area and scrollable wrapper */
+html.horizon-ui main,
+html.horizon-ui #main-content,
+html.horizon-ui .page-transition {
+  background-color: #F4F7FE !important;
+}
+
+/* Page shell — override the gradient from layout.css */
+html.horizon-ui .page-shell {
+  background: #F4F7FE !important;
+  background-image: none !important;
+}
+
+/* Keep card surfaces white so they contrast against the background */
+/* Sidebar is handled by section 5-B below — do NOT override here */
+
+html.horizon-ui header {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* Any element using bg-background Tailwind class */
+html.horizon-ui .bg-background {
+  background-color: #F4F7FE !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. Sidebar — Horizon FREE white style
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui aside,
+.horizon-ui [data-sidebar] {
+  background: #FFFFFF !important;
+  border-right: 1px solid #E0E5F2 !important;
+  box-shadow: 2px 0 8px rgba(112, 144, 176, 0.08) !important;
+}
+
+/* Logo area border */
+html.horizon-ui aside .px-4,
+html.horizon-ui aside .p-3 {
+  border-bottom-color: #E0E5F2 !important;
+}
+
+/* Nav group labels */
+.horizon-ui [data-sidebar-label],
+html.horizon-ui aside .text-muted-foreground {
+  color: #4A5568 !important;
+  font-size: 0.625rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* Brand name & subtitle */
+html.horizon-ui aside h1,
+html.horizon-ui aside .text-foreground {
+  color: #2B3674 !important;
+}
+html.horizon-ui aside p {
+  color: #A3AED0 !important;
+}
+
+/* Nav group buttons (expand/collapse chevrons) */
+html.horizon-ui aside button {
+  background: transparent !important;
+  border-radius: 12px !important;
+}
+html.horizon-ui aside button svg {
+  color: #4A5568 !important;
+}
+html.horizon-ui aside button:hover {
+  background: rgba(67, 24, 255, 0.06) !important;
+}
+html.horizon-ui aside button:hover svg {
+  color: #4318FF !important;
+}
+
+/* Nav items — default */
+.horizon-ui nav a,
+.horizon-ui [data-sidebar] a,
+html.horizon-ui aside a {
+  color: #2D3868 !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease !important;
+}
+
+/* Nav items — hover */
+.horizon-ui nav a:hover,
+.horizon-ui [data-sidebar] a:hover,
+html.horizon-ui aside a:hover {
+  color: #1a1f4b !important;
+  background: rgba(67, 24, 255, 0.06) !important;
+}
+
+/* Nav items — active: purple RIGHT border indicator (Horizon FREE style) */
+.horizon-ui nav a[aria-current="page"],
+.horizon-ui [data-sidebar] a[aria-current="page"],
+html.horizon-ui aside a[aria-current="page"] {
+  color: #2B3674 !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  border-left: none !important;
+  border-right: 4px solid #4318FF !important;
+  border-radius: 0 !important;
+}
+
+/* Active item icon */
+html.horizon-ui aside a[aria-current="page"] svg {
+  color: #4318FF !important;
+}
+
+/* Sidebar icons inherit text color */
+.horizon-ui [data-sidebar] svg,
+html.horizon-ui aside svg {
+  color: inherit !important;
+}
+
+/* Sidebar header area */
+.horizon-ui [data-sidebar-header] {
+  background: transparent !important;
+  border-bottom: 1px solid #E0E5F2 !important;
+  padding: 16px !important;
+}
+
+/* Sidebar dividers */
+html.horizon-ui aside .border-b,
+html.horizon-ui aside .border-sidebar-border {
+  border-color: #E0E5F2 !important;
+}
+
+/* Sidebar scrollbar — light style, also target aside itself */
+html.horizon-ui aside::-webkit-scrollbar,
+html.horizon-ui aside *::-webkit-scrollbar {
+  width: 4px !important;
+}
+html.horizon-ui aside::-webkit-scrollbar-track,
+html.horizon-ui aside *::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+html.horizon-ui aside::-webkit-scrollbar-thumb,
+html.horizon-ui aside *::-webkit-scrollbar-thumb {
+  background: #D0D7F0 !important;
+  border-radius: 9999px !important;
+}
+html.horizon-ui aside::-webkit-scrollbar-thumb:hover,
+html.horizon-ui aside *::-webkit-scrollbar-thumb:hover {
+  background: #4318FF !important;
+}
+
+/* TCS AI Context Builder icon box — force purple, prevent circle from --radius:16px */
+html.horizon-ui .bg-sidebar-primary {
+  background-color: #4318FF !important;
+  border-radius: 10px !important;
+}
+html.horizon-ui .text-sidebar-primary-foreground {
+  color: #FFFFFF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. Top header / topbar
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui header,
+.horizon-ui [data-topbar] {
+  background: #F4F7FE !important;
+  border-bottom: 1px solid #E0E5F2 !important;
+  box-shadow: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5-A. TopBar + BreadcrumbBar in AppLayout
+        Both are div.bg-card direct children of #main-content.
+        They must match the page background (#F4F7FE) and use
+        dark Horizon text so text remains readable.
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui #main-content > .bg-card {
+  background-color: #F4F7FE !important;
+  border-color: #E0E5F2 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #2B3674 !important;
+}
+
+/* Ensure all text inside topbar/breadcrumb bar is dark */
+html.horizon-ui #main-content > .bg-card h1,
+html.horizon-ui #main-content > .bg-card h2,
+html.horizon-ui #main-content > .bg-card p,
+html.horizon-ui #main-content > .bg-card span {
+  color: #2B3674 !important;
+}
+html.horizon-ui #main-content > .bg-card .text-muted-foreground {
+  color: #5A6496 !important;
+}
+/* Breadcrumb/topbar button icons */
+html.horizon-ui #main-content > .bg-card button svg {
+  color: #707EAE !important;
+}
+html.horizon-ui #main-content > .bg-card button:hover svg {
+  color: #4318FF !important;
+}
+
+/* The scrollable wrapper and page-transition div also inherit page bg */
+html.horizon-ui #main-content > .flex-1,
+html.horizon-ui .page-transition {
+  background-color: #F4F7FE !important;
+}
+
+/* Main content text default — dark Horizon heading color */
+html.horizon-ui #main-content {
+  color: #2B3674 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5-B. Sidebar — purple gradient (defined fully in section 4)
+        This block intentionally left minimal to avoid conflicts.
+   ───────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────
+   6. Cards (shadcn + native .card)
+   ───────────────────────────────────────────────────────────── */
+/* Note: .card and rounded elements are targeted more specifically below */
+
+/* shadcn Card component wrapper */
+.horizon-ui [data-slot="card"],
+.horizon-ui .rounded-lg.border.bg-card,
+.horizon-ui .rounded-xl.border {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. Buttons (shadcn/ui) — Horizon purple flavor throughout
+   ───────────────────────────────────────────────────────────── */
+
+/* Base: all inline-flex buttons get pill shape */
+html.horizon-ui button[class*="inline-flex"],
+html.horizon-ui .btn {
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+/* ── Primary / default (literal .bg-primary only — avoids matching
+   Tailwind data/hover tokens like data-[state=active]:bg-primary) ── */
+html.horizon-ui button.bg-primary:not([role="tab"]),
+html.horizon-ui [data-variant="default"]:not([role="tab"]) {
+  background: linear-gradient(135deg, #4318FF 0%, #7551FF 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(67, 24, 255, 0.35) !important;
+}
+html.horizon-ui button.bg-primary:not([role="tab"]):hover,
+html.horizon-ui button.bg-primary:not([role="tab"]):active,
+html.horizon-ui button.bg-primary:not([role="tab"]):focus-visible,
+html.horizon-ui [data-variant="default"]:not([role="tab"]):hover {
+  background: linear-gradient(135deg, #3311CC 0%, #5E3ECC 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 24px rgba(67, 24, 255, 0.45) !important;
+}
+html.horizon-ui button.bg-primary:not([role="tab"]) svg,
+html.horizon-ui [data-variant="default"]:not([role="tab"]) svg {
+  color: #FFFFFF !important;
+}
+
+/* ── Outline buttons ── */
+html.horizon-ui [data-variant="outline"],
+html.horizon-ui button[class*="border"][class*="bg-transparent"] {
+  border-color: #E0E5F2 !important;
+  color: #2B3674 !important;
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+html.horizon-ui [data-variant="outline"]:hover {
+  border-color: #4318FF !important;
+  color: #4318FF !important;
+  background: rgba(67, 24, 255, 0.05) !important;
+}
+
+/* ── Ghost buttons ── */
+html.horizon-ui [data-variant="ghost"] {
+  border-radius: 9999px !important;
+  color: #2B3674 !important;
+}
+html.horizon-ui [data-variant="ghost"]:hover {
+  background: rgba(67, 24, 255, 0.07) !important;
+  color: #4318FF !important;
+}
+html.horizon-ui button.bg-secondary:not([role="tab"]):hover,
+html.horizon-ui [data-variant="secondary"]:not([role="tab"]):hover {
+  color: #2B3674 !important;
+}
+html.horizon-ui button.bg-primary:not([role="tab"]):disabled,
+html.horizon-ui [data-variant="default"]:disabled {
+  opacity: 0.55 !important;
+  color: #FFFFFF !important;
+}
+
+/* ── Destructive buttons ── */
+html.horizon-ui [data-variant="destructive"],
+html.horizon-ui button.bg-destructive:not([role="tab"]) {
+  background: #EE5D50 !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+}
+html.horizon-ui button.bg-destructive:not([role="tab"]):hover,
+html.horizon-ui button.bg-destructive:not([role="tab"]):active,
+html.horizon-ui [data-variant="destructive"]:hover {
+  background: #E04538 !important;
+  color: #FFFFFF !important;
+}
+
+/* ── Link / text buttons ── */
+html.horizon-ui [data-variant="link"] {
+  color: #4318FF !important;
+}
+
+/* ── Sidebar collapse toggle and icon-only buttons ── */
+html.horizon-ui #main-content button[variant="ghost"],
+html.horizon-ui #main-content button.hover\:bg-accent {
+  border-radius: 12px !important;
+}
+html.horizon-ui #main-content button[variant="ghost"] svg,
+html.horizon-ui #main-content button.hover\:bg-accent svg {
+  color: #A3AED0 !important;
+}
+html.horizon-ui #main-content button[variant="ghost"]:hover,
+html.horizon-ui #main-content button.hover\:bg-accent:hover {
+  background: rgba(67, 24, 255, 0.06) !important;
+}
+html.horizon-ui #main-content button[variant="ghost"]:hover svg,
+html.horizon-ui #main-content button.hover\:bg-accent:hover svg {
+  color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. Inputs, selects & checkboxes — Horizon flavor
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui input[type="text"],
+html.horizon-ui input[type="email"],
+html.horizon-ui input[type="password"],
+html.horizon-ui input[type="search"],
+html.horizon-ui input[type="number"],
+html.horizon-ui input[type="url"],
+html.horizon-ui input[type="tel"],
+html.horizon-ui textarea,
+html.horizon-ui select,
+html.horizon-ui [role="combobox"] {
+  border-radius: 10px !important;
+  border-color: #E0E5F2 !important;
+  background: #FFFFFF !important;
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+
+html.horizon-ui input::placeholder,
+html.horizon-ui textarea::placeholder {
+  color: #A3AED0 !important;
+}
+
+html.horizon-ui input:focus,
+html.horizon-ui textarea:focus,
+html.horizon-ui select:focus,
+html.horizon-ui [role="combobox"]:focus {
+  border-color: #4318FF !important;
+  box-shadow: 0 0 0 2px rgba(67, 24, 255, 0.12) !important;
+  outline: none !important;
+}
+
+/* Checkbox & radio — purple accent */
+html.horizon-ui input[type="checkbox"],
+html.horizon-ui input[type="radio"] {
+  accent-color: #4318FF !important;
+}
+
+/* shadcn Checkbox component */
+html.horizon-ui [role="checkbox"][data-state="checked"],
+html.horizon-ui [role="checkbox"].bg-primary[data-state="checked"] {
+  background-color: #4318FF !important;
+  border-color: #4318FF !important;
+}
+
+/* Switch / toggle */
+html.horizon-ui [role="switch"][data-state="checked"] {
+  background-color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. Badges / chips
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [class*="badge"],
+.horizon-ui .badge {
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  font-size: 0.6875rem !important;
+  padding: 2px 10px !important;
+}
+
+/* Status badge colours */
+.horizon-ui .badge-success { background: #E6FAF0; color: #05CD44; }
+.horizon-ui .badge-warning { background: #FFF9E0; color: #B7840A; }
+.horizon-ui .badge-error   { background: #FDEEEE; color: #EE5D50; }
+.horizon-ui .badge-info    { background: #E9F9FF; color: #0284C7; }
+.horizon-ui .badge-primary { background: rgba(67,24,255,0.10); color: #4318FF; }
+
+/* ─────────────────────────────────────────────────────────────
+   10. Tables
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui table {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.horizon-ui thead th {
+  background: #F4F7FE !important;
+  color: #1D4ED8 !important;
+  font-weight: 700 !important;
+  font-size: 0.6875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  padding: 12px 16px !important;
+  border-bottom: 2px solid #E0E5F2 !important;
+}
+
+.horizon-ui tbody tr:hover {
+  background: rgba(67, 24, 255, 0.04) !important;
+}
+
+.horizon-ui tbody td {
+  border-bottom: 1px solid #E9EDF7 !important;
+  color: #2B3674 !important;
+  padding: 12px 16px !important;
+  font-size: 0.9375rem !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. Tabs (shadcn/ui)
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [role="tablist"],
+html.horizon-ui [role="tablist"] {
+  background: #EFF3FA !important;
+  border-radius: 9999px !important;
+  padding: 4px !important;
+  border: none !important;
+  gap: 4px !important;
+}
+
+.horizon-ui [role="tab"],
+html.horizon-ui [role="tab"] {
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  color: #5A6496 !important;
+  transition: all 0.2s ease !important;
+}
+
+.horizon-ui [role="tab"]:hover:not([data-state="active"]),
+html.horizon-ui [role="tab"]:hover:not([data-state="active"]) {
+  color: #4318FF !important;
+  background: rgba(67, 24, 255, 0.06) !important;
+}
+
+.horizon-ui [role="tab"]:not([data-state="active"]) svg,
+html.horizon-ui [role="tab"]:not([data-state="active"]) svg {
+  color: #A3AED0 !important;
+}
+
+.horizon-ui [role="tab"][data-state="active"],
+.horizon-ui [role="tab"][aria-selected="true"],
+html.horizon-ui [role="tab"][data-state="active"],
+html.horizon-ui [role="tab"][aria-selected="true"] {
+  background: #FFFFFF !important;
+  color: #4318FF !important;
+  box-shadow: 0 2px 8px rgba(112, 144, 176, 0.15) !important;
+}
+
+.horizon-ui [role="tab"][data-state="active"] svg,
+.horizon-ui [role="tab"][aria-selected="true"] svg,
+html.horizon-ui [role="tab"][data-state="active"] svg,
+html.horizon-ui [role="tab"][aria-selected="true"] svg {
+  color: #4318FF !important;
+}
+
+.horizon-ui [role="tab"][data-state="active"]:hover,
+html.horizon-ui [role="tab"][data-state="active"]:hover {
+  background: #FFFFFF !important;
+  color: #3311CC !important;
+}
+
+.horizon-ui [role="tab"][data-state="active"]:hover svg,
+html.horizon-ui [role="tab"][data-state="active"]:hover svg {
+  color: #3311CC !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   12. Dialogs / modals
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [role="dialog"],
+.horizon-ui [data-state="open"][class*="dialog"] {
+  border-radius: 24px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 24px 80px rgba(67, 24, 255, 0.15) !important;
+}
+
+/* Dialog header */
+.horizon-ui [data-dialog-title],
+.horizon-ui h2.text-lg.font-semibold {
+  color: #2B3674 !important;
+  font-weight: 700 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13. Toast / Sonner notifications
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-sonner-toast],
+.horizon-ui [data-toaster] [role="status"] {
+  border-radius: 16px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 8px 32px rgba(112, 144, 176, 0.20) !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+  color: #2B3674 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   14. Dropdown menus (shadcn/ui)
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [role="menu"],
+.horizon-ui [data-radix-popper-content-wrapper] [role="menu"] {
+  border-radius: 16px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 18px 40px rgba(112, 144, 176, 0.20) !important;
+  background: #FFFFFF !important;
+}
+
+.horizon-ui [role="menuitem"] {
+  border-radius: 10px !important;
+  color: #2B3674 !important;
+  font-weight: 500 !important;
+  margin: 2px 6px !important;
+}
+
+.horizon-ui [role="menuitem"]:hover,
+.horizon-ui [role="menuitem"]:focus {
+  background: rgba(67, 24, 255, 0.06) !important;
+  color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   15. Tooltip
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [role="tooltip"] {
+  background: #2B3674 !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   16. Select / combobox content
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-radix-select-content],
+.horizon-ui [role="listbox"] {
+  border-radius: 16px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 18px 40px rgba(112, 144, 176, 0.20) !important;
+  background: #FFFFFF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   17. Accordion
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-radix-accordion-item] {
+  border-radius: 16px !important;
+  border: 1px solid #E0E5F2 !important;
+  margin-bottom: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   18. Form labels
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui label {
+  color: #2B3674 !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   19. Progress bars
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [role="progressbar"] {
+  border-radius: 9999px !important;
+  background: rgba(67, 24, 255, 0.10) !important;
+}
+
+.horizon-ui [role="progressbar"] > div {
+  background: linear-gradient(90deg, #4318FF, #868CFF) !important;
+  border-radius: 9999px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   20. Loading / skeleton states
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-skeleton],
+.horizon-ui .animate-pulse {
+  border-radius: 12px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   21. Empty states
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-empty-state] p,
+.horizon-ui .empty-state-description {
+  color: #A3AED0 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   22. Error states
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-error-state] {
+  background: #FDEEEE !important;
+  border: 1px solid rgba(238, 93, 80, 0.20) !important;
+  border-radius: 16px !important;
+}
+
+/* Ensure validation error text (text-destructive) always renders red,
+   overriding the broad `#main-content > .bg-card p { color: … !important }`
+   rule that would otherwise reset it to the Horizon dark-blue foreground.
+   #EE5D50 is the Horizon destructive token value. */
+html.horizon-ui .text-destructive,
+html.horizon-ui p.text-destructive,
+html.horizon-ui span.text-destructive {
+  color: #EE5D50 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   23. Workflow / Pipeline Designer canvas
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui .react-flow__background {
+  background-color: #F4F7FE !important;
+}
+
+.horizon-ui .react-flow__node {
+  border-radius: 16px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 8px 24px rgba(112, 144, 176, 0.15) !important;
+  background: #FFFFFF !important;
+}
+
+.horizon-ui .react-flow__node:hover,
+.horizon-ui .react-flow__node.selected {
+  border-color: #4318FF !important;
+  box-shadow: 0 8px 24px rgba(67, 24, 255, 0.20) !important;
+}
+
+.horizon-ui .react-flow__edge-path {
+  stroke: #A3AED0 !important;
+}
+
+.horizon-ui .react-flow__handle {
+  background: #4318FF !important;
+  border-color: #FFFFFF !important;
+  border-width: 2px !important;
+}
+
+.horizon-ui .react-flow__controls {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(112, 144, 176, 0.15) !important;
+  border: 1px solid #E0E5F2 !important;
+  overflow: hidden !important;
+}
+
+.horizon-ui .react-flow__controls button {
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: #2B3674 !important;
+  border: none !important;
+  border-bottom: 1px solid #E0E5F2 !important;
+}
+
+.horizon-ui .react-flow__controls button:hover {
+  background: rgba(67, 24, 255, 0.06) !important;
+  color: #4318FF !important;
+}
+
+.horizon-ui .react-flow__minimap {
+  border-radius: 12px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 4px 16px rgba(112, 144, 176, 0.12) !important;
+  overflow: hidden !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   24. Node palette panels (sidebar of designer)
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-node-palette],
+.horizon-ui .node-palette {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(112, 144, 176, 0.12) !important;
+}
+
+.horizon-ui [data-node-palette] [draggable],
+.horizon-ui .node-palette [draggable] {
+  border-radius: 14px !important;
+  border: 1px solid #E0E5F2 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(112, 144, 176, 0.08) !important;
+  transition: all 0.15s ease !important;
+}
+
+.horizon-ui [data-node-palette] [draggable]:hover,
+.horizon-ui .node-palette [draggable]:hover {
+  border-color: #4318FF !important;
+  box-shadow: 0 4px 16px rgba(67, 24, 255, 0.15) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   25. Properties panel
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [data-properties-panel],
+.horizon-ui .properties-panel {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(112, 144, 176, 0.12) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   26. Search box / search bar
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui [type="search"],
+.horizon-ui input[placeholder*="Search"],
+.horizon-ui input[placeholder*="search"] {
+  border-radius: 9999px !important;
+  border-color: #E0E5F2 !important;
+  background: #FFFFFF !important;
+  padding-left: 40px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   27. Scrollbar styling — html.horizon-ui + !important for full override
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui *::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+html.horizon-ui *::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+
+html.horizon-ui *::-webkit-scrollbar-thumb {
+  background: #D0D7F0 !important;
+  border-radius: 9999px !important;
+}
+
+html.horizon-ui *::-webkit-scrollbar-thumb:hover {
+  background: #4318FF !important;
+}
+
+/* Firefox scrollbar */
+html.horizon-ui * {
+  scrollbar-width: thin;
+  scrollbar-color: #D0D7F0 transparent;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   28. Login page
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui .login-container,
+.horizon-ui [data-login-page] {
+  background: linear-gradient(135deg, #F4F7FE 0%, #EFF3FF 100%) !important;
+}
+
+.horizon-ui .login-card {
+  border-radius: 24px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0 18px 60px rgba(67, 24, 255, 0.10) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   29. Generic helper — hzu-card
+         Use  className="hzu-card"  to apply Horizon card style
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui .hzu-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E5F2;
+  border-radius: 20px;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+  padding: 24px;
+}
+
+.horizon-ui .hzu-card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20);
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   30. Gradient accent banner (like NFT Marketplace hero)
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui .hzu-gradient-banner {
+  background: linear-gradient(135deg, #4318FF 0%, #868CFF 100%);
+  border-radius: 20px;
+  color: #FFFFFF;
+  padding: 32px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   31. Stat / KPI mini-cards on dashboard
+   ───────────────────────────────────────────────────────────── */
+.horizon-ui .hzu-stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E5F2;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(112, 144, 176, 0.10);
+  padding: 16px 20px;
+}
+
+.horizon-ui .hzu-stat-card .label {
+  color: #A3AED0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.horizon-ui .hzu-stat-card .value {
+  color: #2B3674;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   32. MUI overrides when .horizon-ui class is active
+         (extra specificity for components rendered in portals)
+   ───────────────────────────────────────────────────────────── */
+
+/* MUI Buttons */
+body.horizon-ui-active .MuiButton-root,
+.horizon-ui .MuiButton-root {
+  border-radius: 9999px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+
+body.horizon-ui-active .MuiButton-contained,
+.horizon-ui .MuiButton-contained {
+  background: linear-gradient(135deg, #4318FF 0%, #868CFF 100%) !important;
+  box-shadow: 0 4px 16px rgba(67, 24, 255, 0.30) !important;
+}
+
+/* MUI Paper */
+body.horizon-ui-active .MuiPaper-root,
+.horizon-ui .MuiPaper-root {
+  border-radius: 20px !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+/* MUI Card */
+body.horizon-ui-active .MuiCard-root,
+.horizon-ui .MuiCard-root {
+  border-radius: 20px !important;
+}
+
+/* MUI Chip */
+body.horizon-ui-active .MuiChip-root,
+.horizon-ui .MuiChip-root {
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+}
+
+/* MUI TextField */
+body.horizon-ui-active .MuiOutlinedInput-root,
+.horizon-ui .MuiOutlinedInput-root {
+  border-radius: 10px !important;
+}
+
+/* MUI Dialog */
+body.horizon-ui-active .MuiDialog-paper,
+.horizon-ui .MuiDialog-paper {
+  border-radius: 24px !important;
+}
+
+/* MUI Table */
+body.horizon-ui-active .MuiTableHead-root .MuiTableCell-head,
+.horizon-ui .MuiTableHead-root .MuiTableCell-head {
+  background-color: #F4F7FE !important;
+  color: #1D4ED8 !important;
+  font-weight: 700 !important;
+  font-size: 0.6875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+body.horizon-ui-active .MuiTableRow-root:hover,
+.horizon-ui .MuiTableRow-root:hover {
+  background: rgba(67, 24, 255, 0.04) !important;
+}
+
+/* MUI Tabs */
+body.horizon-ui-active .MuiTab-root,
+.horizon-ui .MuiTab-root {
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+
+body.horizon-ui-active .MuiTabs-indicator,
+.horizon-ui .MuiTabs-indicator {
+  background: linear-gradient(90deg, #4318FF, #868CFF) !important;
+  border-radius: 3px 3px 0 0 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   33. Blue → Purple: override hardcoded Tailwind blue classes
+   ───────────────────────────────────────────────────────────── */
+
+/* Solid blue → Horizon purple */
+html.horizon-ui .bg-blue-500,
+html.horizon-ui .bg-blue-600,
+html.horizon-ui .bg-blue-700 {
+  background-color: #4318FF !important;
+}
+html.horizon-ui .bg-blue-400 {
+  background-color: #868CFF !important;
+}
+
+/* Light blue tints → translucent purple */
+html.horizon-ui .bg-blue-50  { background-color: rgba(67, 24, 255, 0.04) !important; }
+html.horizon-ui .bg-blue-100 { background-color: rgba(67, 24, 255, 0.08) !important; }
+html.horizon-ui .bg-blue-200 { background-color: rgba(67, 24, 255, 0.12) !important; }
+
+/* Blue text → Horizon purple */
+html.horizon-ui .text-blue-500,
+html.horizon-ui .text-blue-600,
+html.horizon-ui .text-blue-700 {
+  color: #4318FF !important;
+}
+html.horizon-ui .text-blue-400 {
+  color: #868CFF !important;
+}
+
+/* Blue borders → Horizon purple */
+html.horizon-ui .border-blue-500,
+html.horizon-ui .border-blue-600 {
+  border-color: #4318FF !important;
+}
+
+/* Tailwind gradient-from overrides */
+html.horizon-ui .from-blue-500,
+html.horizon-ui .from-blue-600 {
+  --tw-gradient-from: #4318FF !important;
+}
+html.horizon-ui .from-blue-100 {
+  --tw-gradient-from: rgba(67, 24, 255, 0.08) !important;
+}
+html.horizon-ui .from-blue-200 {
+  --tw-gradient-from: rgba(67, 24, 255, 0.12) !important;
+}
+
+/* Tailwind gradient-to overrides */
+html.horizon-ui .to-blue-500,
+html.horizon-ui .to-blue-600 {
+  --tw-gradient-to: #868CFF !important;
+}
+html.horizon-ui .to-blue-200 {
+  --tw-gradient-to: rgba(134, 140, 255, 0.15) !important;
+}
+
+/* Hover variants */
+html.horizon-ui .hover\:bg-blue-600:hover,
+html.horizon-ui .hover\:bg-blue-700:hover {
+  background-color: #3311CC !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   34. Dashboard stat cards — CSS-level override / fallback
+       (The JS-level fix in stat-card.tsx handles this too;
+        this CSS ensures it works even without the JS branch)
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .stat-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E0E5F2 !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+/* Prevent any gradient class from showing inside stat-card */
+html.horizon-ui .stat-card[class*="from-"],
+html.horizon-ui .stat-card[class*="bg-gradient"] {
+  background-image: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   35. Topbar — matches page background (#F4F7FE)
+       Note: global bg-card override removed — bg-card reads
+       hsl(var(--card)) which is already #FFFFFF via CSS var.
+       The direct-child override in section 5-A handles the
+       topbar/breadcrumb bar specifically.
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui [data-topbar],
+html.horizon-ui .topbar-container {
+  background-color: #F4F7FE !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #E0E5F2 !important;
+  box-shadow: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   36. Scrollbar — main content area (overrides section 27 for
+       content area specifically — transparent track, thin thumb)
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui #main-content *::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+html.horizon-ui #main-content *::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+html.horizon-ui #main-content *::-webkit-scrollbar-thumb {
+  background: #B8C3E8 !important;
+  border-radius: 9999px !important;
+}
+html.horizon-ui #main-content *::-webkit-scrollbar-thumb:hover {
+  background: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   37. Icons — all SVG icons in main content use Horizon color
+   ───────────────────────────────────────────────────────────── */
+
+/* Default icon color inherits from parent (already #2B3674 via body) */
+html.horizon-ui #main-content svg {
+  color: inherit;
+}
+
+/* Muted / decorative icons */
+html.horizon-ui .text-muted-foreground svg,
+html.horizon-ui svg.text-muted-foreground {
+  color: #A3AED0 !important;
+}
+
+/* Primary accent icons */
+html.horizon-ui .text-primary svg,
+html.horizon-ui svg.text-primary {
+  color: #4318FF !important;
+}
+
+/* Gray icons → Horizon muted */
+html.horizon-ui .text-gray-400,
+html.horizon-ui svg.text-gray-400 {
+  color: #8896B3 !important;
+}
+html.horizon-ui .text-gray-500,
+html.horizon-ui svg.text-gray-500 {
+  color: #5A6496 !important;
+}
+html.horizon-ui .text-gray-600,
+html.horizon-ui .text-gray-700 {
+  color: #2B3674 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   38. Links and anchor elements — purple, no blue
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui #main-content a:not([class*="btn"]):not([class*="button"]):not([class*="nav"]) {
+  color: #4318FF !important;
+}
+html.horizon-ui #main-content a:hover:not([class*="btn"]):not([class*="button"]):not([class*="nav"]) {
+  color: #3311CC !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   39. Breadcrumb — explicit Horizon colors
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui [aria-label="breadcrumb"] * {
+  color: #5A6496 !important;
+}
+html.horizon-ui [aria-label="breadcrumb"] [aria-current="page"],
+html.horizon-ui [aria-label="breadcrumb"] .font-normal.text-foreground {
+  color: #2B3674 !important;
+  font-weight: 600 !important;
+}
+html.horizon-ui [aria-label="breadcrumb"] a:hover {
+  color: #4318FF !important;
+}
+
+/* Breadcrumb separator chevron */
+html.horizon-ui [aria-label="breadcrumb"] svg {
+  color: #C4CCE8 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   40. Alert / info banners
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui [role="alert"][class*="bg-blue"],
+html.horizon-ui .alert-info {
+  background: rgba(67, 24, 255, 0.06) !important;
+  border-color: rgba(67, 24, 255, 0.20) !important;
+  color: #2B3674 !important;
+  border-radius: 16px !important;
+}
+html.horizon-ui [role="alert"][class*="bg-red"],
+html.horizon-ui .alert-error {
+  background: #FDEEEE !important;
+  border-color: rgba(238, 93, 80, 0.25) !important;
+  color: #c0392b !important;
+  border-radius: 16px !important;
+}
+html.horizon-ui [role="alert"][class*="bg-yellow"],
+html.horizon-ui .alert-warning {
+  background: #FFF9E0 !important;
+  border-color: rgba(255, 206, 32, 0.40) !important;
+  color: #7D5A00 !important;
+  border-radius: 16px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   41. Page headings & typography
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui #main-content h1,
+html.horizon-ui #main-content h2,
+html.horizon-ui #main-content h3,
+html.horizon-ui #main-content h4 {
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+html.horizon-ui #main-content p,
+html.horizon-ui #main-content span:not([class*="badge"]):not([class*="chip"]) {
+  color: inherit;
+  font-family: "DM Sans", "Inter", sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   42. MUI icon buttons in main content
+   ───────────────────────────────────────────────────────────── */
+body.horizon-ui-active .MuiIconButton-root {
+  color: #A3AED0 !important;
+  border-radius: 9999px !important;
+}
+body.horizon-ui-active .MuiIconButton-root:hover {
+  background: rgba(67, 24, 255, 0.08) !important;
+  color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   43. MUI TextField input field colors
+   ───────────────────────────────────────────────────────────── */
+body.horizon-ui-active .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: #E0E5F2 !important;
+}
+body.horizon-ui-active .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #B8C3E8 !important;
+}
+body.horizon-ui-active .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #4318FF !important;
+}
+body.horizon-ui-active .MuiInputBase-input {
+  color: #2B3674 !important;
+}
+body.horizon-ui-active .MuiInputLabel-root {
+  color: #A3AED0 !important;
+}
+body.horizon-ui-active .MuiInputLabel-root.Mui-focused {
+  color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   44. Selection highlight color
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui ::selection {
+  background: rgba(67, 24, 255, 0.15) !important;
+  color: #2B3674 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   45. Focus ring — Horizon purple instead of browser-default blue
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui *:focus-visible {
+  outline: 2px solid #4318FF !important;
+  outline-offset: 2px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   46. Tailwind gray utility overrides — force Horizon palette
+   Prevents Light theme's default gray tones from leaking in.
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .text-gray-500,
+html.horizon-ui .text-gray-400 {
+  color: #A3AED0 !important;
+}
+html.horizon-ui .text-gray-600 {
+  color: #707EAE !important;
+}
+html.horizon-ui .text-gray-700,
+html.horizon-ui .text-gray-800,
+html.horizon-ui .text-gray-900 {
+  color: #2B3674 !important;
+}
+html.horizon-ui .text-slate-400 {
+  color: #8896B3 !important;
+}
+html.horizon-ui .text-slate-500 {
+  color: #5A6496 !important;
+}
+html.horizon-ui .text-slate-600 {
+  color: #3D4A8A !important;
+}
+html.horizon-ui .text-slate-700,
+html.horizon-ui .text-slate-800,
+html.horizon-ui .text-slate-900 {
+  color: #2B3674 !important;
+}
+html.horizon-ui .bg-gray-50,
+html.horizon-ui .bg-gray-100 {
+  background-color: #F4F7FE !important;
+}
+html.horizon-ui .bg-gray-200 {
+  background-color: #E9EDF7 !important;
+}
+html.horizon-ui .border-gray-200,
+html.horizon-ui .border-gray-300 {
+  border-color: #E0E5F2 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   47. Dialog / Modal portals — scoped via body class
+   Radix dialogs render via portal outside <html>.horizon-ui,
+   so we target body.horizon-ui-active instead.
+   ───────────────────────────────────────────────────────────── */
+body.horizon-ui-active [data-radix-portal] [role="dialog"],
+body.horizon-ui-active [data-radix-portal] [role="alertdialog"] {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 32px 64px rgba(112, 144, 176, 0.24) !important;
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+body.horizon-ui-active [data-radix-portal] [role="dialog"] h2,
+body.horizon-ui-active [data-radix-portal] [role="alertdialog"] h2 {
+  color: #2B3674 !important;
+  font-weight: 700 !important;
+}
+body.horizon-ui-active [data-radix-portal] [role="dialog"] p,
+body.horizon-ui-active [data-radix-portal] [role="alertdialog"] p {
+  color: #5A6496 !important;
+}
+/* Dialog overlay */
+body.horizon-ui-active [data-radix-portal] [data-state="open"][class*="fixed"][class*="inset"] {
+  background: rgba(43, 54, 116, 0.35) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   48. Dropdown menu portals
+   ───────────────────────────────────────────────────────────── */
+body.horizon-ui-active [data-radix-portal] [role="menu"] {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 14px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.18) !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+body.horizon-ui-active [data-radix-portal] [role="menuitem"] {
+  color: #2B3674 !important;
+  border-radius: 8px !important;
+}
+body.horizon-ui-active [data-radix-portal] [role="menuitem"]:hover,
+body.horizon-ui-active [data-radix-portal] [role="menuitem"][data-highlighted] {
+  background: rgba(67, 24, 255, 0.06) !important;
+  color: #4318FF !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   49. Chart / widget containers — white cards on #F4F7FE
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .recharts-wrapper,
+html.horizon-ui .recharts-surface {
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+html.horizon-ui .recharts-cartesian-axis-tick-value {
+  fill: #A3AED0 !important;
+  font-size: 12px !important;
+}
+html.horizon-ui .recharts-cartesian-grid line {
+  stroke: #E9EDF7 !important;
+}
+html.horizon-ui .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(112, 144, 176, 0.20) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   50. Loading spinner — Horizon purple
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .loading-spinner {
+  border-color: #E0E5F2 !important;
+  border-top-color: #4318FF !important;
+}
+html.horizon-ui .animate-spin {
+  border-top-color: #4318FF;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   51. Toast / Sonner notifications
+   ───────────────────────────────────────────────────────────── */
+body.horizon-ui-active [data-sonner-toaster] [data-sonner-toast] {
+  background: #FFFFFF !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 14px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.18) !important;
+  color: #2B3674 !important;
+  font-family: "DM Sans", "Inter", sans-serif !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   52. Gradient text / gradient bg — Horizon purple tones
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .gradient-bg {
+  background: linear-gradient(135deg, #4318FF 0%, #868CFF 100%) !important;
+}
+html.horizon-ui .gradient-text {
+  background: linear-gradient(135deg, #4318FF 0%, #868CFF 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   53. Hover effects — softer shadow for Horizon
+   ───────────────────────────────────────────────────────────── */
+html.horizon-ui .hover-glow:hover {
+  box-shadow: 0 0 20px rgba(67, 24, 255, 0.20) !important;
+}

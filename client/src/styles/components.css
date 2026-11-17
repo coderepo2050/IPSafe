@@ -1,0 +1,471 @@
+/* Enterprise Component Styles */
+
+/* ── Workflow Designer: ReactFlow Canvas Overrides ─────────────────────── */
+
+/* Remove default ReactFlow handle styles so our custom ones shine */
+.react-flow__handle {
+  transition: box-shadow 0.15s;
+}
+/* Input (target) handles - circle */
+.react-flow__handle[data-handletype="target"]:hover {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+}
+/* Output (source) handles - diamond (rotate maintained inline) */
+.react-flow__handle[data-handletype="source"]:hover {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Connection line while dragging */
+.react-flow__connection-line {
+  stroke: hsl(var(--primary)) !important;
+  stroke-width: 2 !important;
+  stroke-dasharray: 6 3 !important;
+  animation: cc-flow-dash 0.8s linear infinite;
+}
+
+/* Valid connection highlight */
+.react-flow__handle.connectable:hover {
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.30) !important;
+}
+
+/* Edge selected state */
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: 3 !important;
+}
+
+/* ── Workflow Designer: guaranteed visible connectors ─────────────────── */
+.workflow-designer-shell {
+  --wf-edge-stroke: #64748b;
+  --wf-edge-stroke-active: #6366f1;
+  --wf-edge-width: 2.5px;
+  font-size: clamp(13px, 0.8125rem + 0.35vw, 15px);
+}
+
+.dark .workflow-designer-shell,
+html.dark.tcs-dark .workflow-designer-shell {
+  --wf-edge-stroke: #94a3b8;
+  --wf-edge-stroke-active: #818cf8;
+}
+
+html.horizon-ui .workflow-designer-shell {
+  --wf-edge-stroke: #5a6496;
+  --wf-edge-stroke-active: #4318ff;
+}
+
+.workflow-designer-shell .react-flow__edges {
+  overflow: visible !important;
+  pointer-events: none;
+}
+
+.workflow-designer-shell .react-flow__edge {
+  pointer-events: visibleStroke !important;
+}
+
+html.horizon-ui .workflow-designer-shell .react-flow__edge-path,
+html.horizon-ui .workflow-designer-shell .react-flow__connection-path,
+.workflow-designer-shell .react-flow__edge-path,
+.workflow-designer-shell .react-flow__connection-path {
+  stroke: var(--wf-edge-stroke) !important;
+  stroke-width: var(--wf-edge-width) !important;
+  fill: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html.horizon-ui .workflow-designer-shell .react-flow__edge.selected .react-flow__edge-path,
+html.horizon-ui .workflow-designer-shell .react-flow__edge:hover .react-flow__edge-path,
+.workflow-designer-shell .react-flow__edge.selected .react-flow__edge-path,
+.workflow-designer-shell .react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--wf-edge-stroke-active) !important;
+  stroke-width: 3px !important;
+}
+
+.workflow-designer-shell .react-flow__edge-interaction {
+  stroke: transparent !important;
+  fill: none !important;
+}
+
+.workflow-designer-shell .react-flow__connection-line {
+  stroke: hsl(var(--primary)) !important;
+  stroke-width: 2.5px !important;
+}
+
+/* Bump micro typography inside the designer shell on dense laptop screens */
+@media (max-width: 1536px) {
+  .workflow-designer-shell [class*="text-[8"] {
+    font-size: 11px !important;
+  }
+  .workflow-designer-shell [class*="text-[9px]"] {
+    font-size: 11px !important;
+  }
+  .workflow-designer-shell [class*="text-[10px]"] {
+    font-size: 12px !important;
+  }
+  .workflow-designer-shell [class*="text-[11px]"] {
+    font-size: 13px !important;
+  }
+}
+
+/* Clean up ReactFlow controls */
+.react-flow__controls {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: hsl(var(--card)) !important;
+  border-bottom-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+.react-flow__controls-button:hover {
+  background: hsl(var(--accent)) !important;
+}
+.react-flow__controls-button svg {
+  fill: hsl(var(--muted-foreground)) !important;
+  max-width: 14px;
+  max-height: 14px;
+}
+
+/* Minimap node glow */
+.react-flow__minimap-node {
+  rx: 4;
+}
+
+/* Pane cursor */
+.react-flow__pane {
+  cursor: grab;
+}
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* Animated flow keyframes */
+@keyframes cc-flow-dash {
+  to { stroke-dashoffset: -12; }
+}
+
+/* Enhanced Card Components */
+.enterprise-card {
+  @apply bg-card border border-border rounded-lg shadow-sm transition-all duration-200;
+}
+
+.enterprise-card:hover {
+  @apply shadow-md -translate-y-0.5;
+}
+
+/* Button Variants */
+.enterprise-button {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+  --tw-ring-color: hsl(var(--ring));
+}
+
+.btn-primary {
+  @apply bg-primary text-primary-foreground border border-primary;
+}
+
+.btn-primary:hover {
+  @apply bg-primary/90 shadow-lg -translate-y-0.5;
+  box-shadow: 0 4px 8px hsl(var(--primary) / 0.3);
+}
+
+.btn-secondary {
+  @apply bg-secondary text-secondary-foreground border border-border;
+}
+
+.btn-secondary:hover {
+  @apply bg-secondary/80;
+}
+
+.btn-destructive {
+  @apply bg-destructive text-destructive-foreground border border-destructive;
+}
+
+.btn-destructive:hover {
+  @apply bg-destructive/90;
+}
+
+/* Enhanced Input Components */
+.enterprise-input {
+  @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm;
+  @apply transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium;
+  @apply placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Status Badge Variants */
+.status-badge {
+  @apply inline-flex items-center rounded-md px-2 py-1 text-xs font-medium uppercase tracking-wide;
+}
+
+.status-success {
+  @apply bg-success/10 text-success border border-success/20;
+}
+
+.status-error {
+  @apply bg-destructive/10 text-destructive border border-destructive/20;
+}
+
+.status-warning {
+  @apply bg-warning/10 text-warning border border-warning/20;
+}
+
+.status-pending {
+  @apply bg-muted/10 text-muted-foreground border border-muted/20;
+}
+
+/* Stat Cards */
+.stat-card {
+  @apply bg-card border border-border rounded-lg p-6 relative overflow-hidden;
+  @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+}
+
+.stat-card::before {
+  content: '';
+  @apply absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-chart-1;
+}
+
+.material .stat-card {
+  @apply border-0 shadow-none;
+}
+
+.material .stat-card::before {
+  display: none;
+}
+
+/* All non-Material themes - remove gradient top border */
+:not(.material) .stat-card::before {
+  display: none !important;
+}
+
+/* Horizon UI: stat cards — clean white, no gradient background */
+.horizon-ui .stat-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E0E5F2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12) !important;
+}
+
+.horizon-ui .stat-card::before {
+  display: none !important;
+}
+
+.horizon-ui .stat-card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20) !important;
+  transform: translateY(-2px);
+}
+
+/* Hero UI theme - remove border and gradient line */
+.heroui .stat-card {
+  @apply border-0;
+}
+
+/* Horizon UI: enterprise card style */
+.horizon-ui .enterprise-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E5F2;
+  border-radius: 20px;
+  box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+}
+
+.horizon-ui .enterprise-card:hover {
+  box-shadow: 0px 24px 48px rgba(112, 144, 176, 0.20);
+  transform: translateY(-2px);
+}
+
+/* Loading Components */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-muted border-t-primary;
+}
+
+/* Enhanced Select and Form Components */
+.enterprise-select {
+  @apply flex h-10 w-full items-center justify-between rounded-md border border-input;
+  @apply bg-background px-3 py-2 text-sm ring-offset-background;
+  @apply placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Gradient Backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced Focus States */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+/* Micro-interactions */
+.hover-lift {
+  @apply transition-transform duration-200 hover:-translate-y-1;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+}
+
+/* Enhanced Dividers */
+.enterprise-divider {
+  @apply border-t border-border my-4;
+}
+
+.enterprise-divider-vertical {
+  @apply border-l border-border mx-4;
+}
+
+/* Material Dashboard Sidebar Enhancements */
+.material aside {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--sidebar-background)) 0%,
+    hsl(var(--sidebar-background) / 0.9) 100%
+  );
+}
+
+/* Material Dashboard Card Enhancements */
+.material .enterprise-card {
+  box-shadow: 0 4px 12px hsl(var(--primary) / 0.1);
+}
+
+.material .enterprise-card:hover {
+  box-shadow: 0 8px 24px hsl(var(--primary) / 0.15);
+}
+
+/* Theme Selection Enhancements */
+.theme-selected {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  font-weight: 500;
+}
+
+.theme-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: hsl(var(--primary));
+}
+
+/* ════════════════════════════════════════════════
+   TCS Dark Theme — Component Overrides
+   ════════════════════════════════════════════════ */
+
+/* TCS Dark: Enterprise Cards */
+body.tcs-dark .enterprise-card {
+  background-color: var(--tcs-color-surface);
+  border-color: var(--tcs-color-divider);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body.tcs-dark .enterprise-card:hover {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider-strong);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* TCS Dark: Stat card top border */
+body.tcs-dark .stat-card::before {
+  display: none !important;
+}
+
+/* TCS Dark: Buttons */
+body.tcs-dark .btn-primary {
+  background-color: var(--tcs-brand-blue);
+  border-color: var(--tcs-brand-blue);
+  color: #ffffff;
+}
+
+body.tcs-dark .btn-primary:hover {
+  background-color: var(--tcs-color-accent-cta-hover);
+  box-shadow: 0 4px 12px var(--tcs-color-accent-glow);
+}
+
+body.tcs-dark .btn-secondary {
+  background-color: var(--tcs-color-surface-alt);
+  border-color: var(--tcs-color-divider);
+  color: var(--tcs-color-text-primary);
+}
+
+body.tcs-dark .btn-secondary:hover {
+  background-color: var(--tcs-color-surface-elevated);
+  border-color: var(--tcs-color-divider-strong);
+}
+
+/* TCS Dark: Status Badges using brand secondaries */
+body.tcs-dark .status-success {
+  background-color: rgba(33, 178, 75, 0.12);
+  color: var(--tcs-brand-green);
+  border-color: rgba(33, 178, 75, 0.2);
+}
+
+body.tcs-dark .status-error {
+  background-color: rgba(228, 0, 43, 0.12);
+  color: var(--tcs-color-error-text);
+  border-color: rgba(228, 0, 43, 0.2);
+}
+
+body.tcs-dark .status-warning {
+  background-color: rgba(245, 166, 35, 0.12);
+  color: var(--tcs-brand-yellow);
+  border-color: rgba(245, 166, 35, 0.2);
+}
+
+/* TCS Dark: Inputs */
+body.tcs-dark .enterprise-input {
+  background-color: var(--tcs-color-surface);
+  border-color: var(--tcs-color-divider);
+  color: var(--tcs-color-text-primary);
+}
+
+body.tcs-dark .enterprise-input:focus {
+  border-color: var(--tcs-brand-blue);
+  box-shadow: 0 0 0 2px var(--tcs-color-accent-glow);
+}
+
+/* TCS Dark: Loading spinner */
+body.tcs-dark .loading-spinner {
+  border-color: var(--tcs-color-divider);
+  border-top-color: var(--tcs-brand-blue);
+}
+
+/* TCS Dark: Gradient backgrounds */
+body.tcs-dark .gradient-bg {
+  background: linear-gradient(135deg, var(--tcs-brand-blue) 0%, var(--tcs-color-accent) 100%);
+}
+
+body.tcs-dark .gradient-text {
+  background: linear-gradient(135deg, var(--tcs-color-accent) 0%, var(--tcs-color-accent-link-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* TCS Dark: Hover effects */
+body.tcs-dark .hover-glow:hover {
+  box-shadow: 0 0 20px var(--tcs-color-accent-glow);
+}
+
+/* TCS Dark: Sidebar */
+body.tcs-dark aside {
+  background: var(--tcs-color-background);
+  border-color: var(--tcs-color-divider);
+}
+
+/* TCS Dark: Material sidebar override */
+body.tcs-dark .material aside {
+  background: var(--tcs-color-background);
+}
