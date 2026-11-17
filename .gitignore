@@ -13,6 +13,9 @@ client/.env.*
 # Non-runtime files moved aside during cleanup
 cleanup/
 
+# Packages created by package-release.ps1
+release/
+
 # Logs / OS / editor
 *.log
 npm-debug.log*

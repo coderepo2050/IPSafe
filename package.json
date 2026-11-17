@@ -4,9 +4,10 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": "^22.12.0 || >=24.0.0"
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
+    "preinstall": "node scripts/check-node-version.mjs",
     "dev": "cross-env NODE_ENV=development tsx server/index.ts",
     "dev:5004": "cross-env NODE_ENV=development PORT=5004 tsx server/index.ts",
     "dev:6001": "cross-env NODE_ENV=development PORT=6001 tsx server/index.ts",
@@ -24,7 +25,7 @@
     "test:classification:report": "node scripts/test-report/run-report.mjs --suite classification",
     "test:handover": "tsx --test client/src/lib/searchExport.test.ts client/src/lib/securityQuestions.test.ts client/src/lib/retrigger.test.ts client/src/lib/accessGrants.test.ts client/src/lib/searchSignals.test.ts client/src/lib/evaluationMetrics.test.ts client/src/lib/catalogAndRoles.test.ts",
     "test:handover:report": "node scripts/test-report/run-report.mjs --suite handover",
-    "test:security": "tsx --test server/security.test.ts server/sastHardening.test.ts",
+    "test:security": "tsx --test server/security.test.ts server/sastHardening.test.ts server/nodeRuntime.test.ts",
     "test:unit": "tsx --test client/src/lib/*.test.ts client/src/pages/guardrails/*.test.ts client/src/pages/costing/lib/*.test.ts client/src/pages/classification/lib/*.test.ts shared/*.test.ts server/chat/*.test.ts server/*.test.ts",
     "test:report": "node scripts/test-report/run-report.mjs --suite all",
     "db:push": "drizzle-kit push",

@@ -17,11 +17,15 @@ import {
   securityHeaders,
 } from "./security";
 import { serverProtocol } from "./httpSafety";
+import { enforceNodeRuntime } from "./nodeRuntime";
 import { createServer } from "http";
 import dotenv from "dotenv";
 
 // Load environment variables
 dotenv.config();
+
+// Refuse to start on an unsupported / end-of-life Node.js release (FE-04).
+enforceNodeRuntime();
 
 const app = express();
 // Honour X-Forwarded-For only from trusted (private-network) proxies so req.ip

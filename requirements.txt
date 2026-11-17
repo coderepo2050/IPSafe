@@ -2,7 +2,7 @@
 # ContextCraft / AI Context Builder - Frontend (React 18 SPA + Express BFF)
 # Dependency requirements and inventory
 # =============================================================================
-# Generated 2026-11-13 from package.json + package-lock.json (resolved versions).
+# Generated 2026-11-17 from package.json + package-lock.json (resolved versions).
 #
 # This is a Node.js project: it is NOT installed with pip. Install with:
 #     npm ci
@@ -18,9 +18,14 @@
 # -----------------------------------------------------------------------------
 # 1. Runtime platform
 # -----------------------------------------------------------------------------
-# node     ^22.12.0 || >=24.0.0  standard = Node 24 LTS (.nvmrc). Node 23 is EOL and
-#                                   excluded (CVE fix FE-04, CVE-2025-23084).
-# npm      the version bundled with Node 22/24. Always use `npm ci`; never --force
+# node     ^22.12.0 || ^24.0.0 || >=26.0.0
+#          standard = Node 26 LTS (.nvmrc; 26.13.1 verified 2026-11-17). 22 and 24 are
+#          accepted for transition; EOL odd releases 23 and 25 are rejected
+#          (CVE fix FE-04, CVE-2025-23084).
+#          Enforced: the npm preinstall hook (scripts/check-node-version.mjs) fails
+#          npm ci and the server (server/nodeRuntime.ts) refuses to start on an
+#          unsupported Node. ALLOW_UNSUPPORTED_NODE=true is an emergency override.
+# npm      the version bundled with Node 26 (11.20.x). Always use `npm ci`; never --force
 #          or --legacy-peer-deps.
 # Browser  Chrome/Edge 107+, Firefox 104+, Safari 16+ (Vite 7 default build target).
 
@@ -121,9 +126,13 @@ vite==7.3.8                              # declared ^7.3.7    dev server and cli
 # @esbuild-kit/core-utils > esbuild ^0.25.12
 #                                     drizzle-kit loader; removes esbuild 0.18.x (FE-06b).
 #
-# Accepted transitive: braces==3.0.3 (GHSA-VFJ7-8CJW-P6XM). No patched release
-# exists (3.0.3 is the latest); reached only via micromatch/chokidar with static
-# patterns. Risk-accepted as FE-03; add an override to >=3.0.4 once published.
+# Accepted transitive: braces==3.0.3 (GHSA-VFJ7-8CJW-P6XM / CVE-2026-93687).
+# No patched release exists on npm (3.0.3, May 2024, is the latest; checked
+# 2026-11-17). Reached via http-proxy-middleware > micromatch (never called: the
+# /backend proxy has no glob pathFilter) and tailwindcss 3 > micromatch/chokidar/
+# fast-glob (build time only, patterns from tailwind.config.ts). Not in dist/.
+# Risk-accepted as FE-03; override to >=3.0.4 once published, or remove via
+# Tailwind 4 + httpxy (A13).
 
 # -----------------------------------------------------------------------------
 # 5. Removed 2026-11-13: declared but never imported (attack-surface reduction, FE-09)
@@ -137,8 +146,8 @@ vite==7.3.8                              # declared ^7.3.7    dev server and cli
 # -----------------------------------------------------------------------------
 # 6. External services / infrastructure (not npm; owned outside this repo)
 # -----------------------------------------------------------------------------
-# PostgreSQL 15.x, latest minor   DATABASE_URL, CHAT_DATABASE_URL. Confirm the exact
-#                                 minor with the DB owner (SELECT version();).
+# PostgreSQL (server, not shipped) DATABASE_URL, CHAT_DATABASE_URL. Not part of this code;
+#                                 the frontend only contains the postgres.js client driver.
 # FastAPI backend                 EXTERNAL_API_BASE_URL / BACKEND_URL
 # Ollama (optional)               OLLAMA_URL
 # Amazon Bedrock (optional)       BEDROCK_AWS_* credentials from the secret store
