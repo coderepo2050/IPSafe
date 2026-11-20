@@ -1,0 +1,308 @@
+Tier,Module,BFF Method,"BFF Route (DAST target, same origin)",Backend Service,Backend Method,Backend Path (FastAPI V2)
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/login,MAIN,POST,/rbac/login
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/logout,MAIN,POST,/rbac/logout
+T0 Boot+Login,Auth / Users (direct /backend proxy),GET,/backend/rbac/me,MAIN,GET,/rbac/me
+T0 Boot+Login,Auth / Users (direct /backend proxy),GET,/backend/rbac/me/consent,MAIN,GET,/rbac/me/consent
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/me/consent,MAIN,POST,/rbac/me/consent
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/me/password,MAIN,POST,/rbac/me/password
+T0 Boot+Login,Auth / Users (direct /backend proxy),PUT,/backend/rbac/me/security-questions,MAIN,PUT,/rbac/me/security-questions
+T0 Boot+Login,Auth / Users (direct /backend proxy),GET,/backend/rbac/security-questions,MAIN,GET,/rbac/security-questions
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/reset-password/question,MAIN,POST,/rbac/reset-password/question
+T0 Boot+Login,Auth / Users (direct /backend proxy),POST,/backend/rbac/reset-password,MAIN,POST,/rbac/reset-password
+T1 Core pages,Auth / Users (direct /backend proxy),GET,/backend/rbac/users,MAIN,GET,/rbac/users
+T1 Core pages,Auth / Users (direct /backend proxy),POST,/backend/rbac/users,MAIN,POST,/rbac/users
+T1 Core pages,Auth / Users (direct /backend proxy),PUT,/backend/rbac/users/{user_id},MAIN,PUT,/rbac/users/{user_id}
+T1 Core pages,Auth / Users (direct /backend proxy),POST,/backend/rbac/users/{user_id}/reset-password,MAIN,POST,/rbac/users/{user_id}/reset-password
+T0 Boot+Login,Platform (public),GET,/api/version,none,-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),GET,/api/connectors,BFF PostgreSQL (DATABASE_URL),-,-
+T2 Core flow,Profile Evaluation,POST,/evaluation/dataset/create,MAIN,POST,/evaluation/dataset/create
+T2 Core flow,Profile Evaluation,DELETE,/evaluation/dataset/delete/:datasetId,MAIN,DELETE,/evaluation/dataset/delete/{param}
+T2 Core flow,Profile Evaluation,DELETE,/evaluation/dataset/file/delete/:fileId,MAIN,DELETE,/evaluation/dataset/file/delete/{param}
+T2 Core flow,Profile Evaluation,POST,/evaluation/dataset/file/upload,MAIN,POST,/evaluation/dataset/file/upload{param}
+T2 Core flow,Profile Evaluation,GET,/evaluation/dataset/file/read/:fileId,MAIN,GET,/evaluation/dataset/file/read/{param}
+T3 Optional module,RTG (grounding),GET,/api/rtg/session/:appId/chunks,RTG,GET,/admin/session/{param}/chunks
+T3 Optional module,BFF-local (app PostgreSQL; no backend),GET,/api/connectors/saved,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),GET,/api/connectors/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),POST,/api/connectors,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),PUT,/api/connectors/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),DELETE,/api/connectors/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T1 Core pages,Profiles,GET,/api/parser-profiles/external/create-options,MAIN,GET,/profiles/create-options?profile_type={param}
+T3 Optional module,BFF-local (app PostgreSQL; no backend),GET,/api/parser-profiles/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),POST,/api/parser-profiles,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),PUT,/api/parser-profiles/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),DELETE,/api/parser-profiles/:id,BFF PostgreSQL (DATABASE_URL),-,-
+T3 Optional module,BFF-local (app PostgreSQL; no backend),DELETE,/api/parser-profiles/clear-all,BFF PostgreSQL (DATABASE_URL),-,-
+T1 Core pages,Datasets,GET,/api/test-files/listfiles,MAIN,GET,/test-files/listfiles
+T1 Core pages,Datasets,POST,/api/test-files/upload,MAIN,POST,/test-files/upload
+T1 Core pages,Datasets,GET,/api/test-files/:fileId/thumbnail,MAIN,GET,/test-files/{param}/thumbnail
+T1 Core pages,Datasets,GET,/api/test-files/view/:fileId,MAIN,GET,/test-files/view/{param}
+T1 Core pages,Datasets,DELETE,/api/test-files/:fileId,MAIN,DELETE,/test-files/{param}
+T1 Core pages,Datasets,GET,/api/test-files/:fileId/content,MAIN,GET,/test-files/{param}/content
+T1 Core pages,Datasets,GET,/test-files/listdatasets,MAIN,GET,/test-files/listdatasets
+T1 Core pages,Datasets,GET,/test-files/profile/files,MAIN,GET,/test-files/profile/files?{param}
+T2 Core flow,Profile Evaluation,GET,/evaluation/datasets/list,MAIN,GET,/evaluation/datasets/list
+T2 Core flow,Profile Evaluation,POST,/evaluation/dataset/files/list,MAIN,POST,/evaluation/dataset/files/list
+T2 Core flow,Profile Evaluation,GET,/evaluation/profile/files/list,MAIN,GET,/evaluation/profile/files/list?{param}
+T2 Core flow,Profile Evaluation,GET,/evaluation/profile/file/data/:fileId,MAIN,GET,/evaluation/profile/file/data/{param}?{param}
+T2 Core flow,Profile Evaluation,POST,/evaluation/profile/parser/file/output/save,MAIN,POST,/evaluation/profile/parser/file/output/save
+T2 Core flow,Profile Evaluation,POST,/evaluation/profile/textprocessing/file/output/save,MAIN,POST,/evaluation/profile/textprocessing/file/output/save
+T2 Core flow,Profile Evaluation,POST,/evaluation/profile/chunking/file/output/save,MAIN,POST,/evaluation/profile/chunking/file/output/save
+T1 Core pages,Dashboard,GET,/api/dashboard/metrics/logs/count,MAIN,GET,/metrics/logs/count
+T1 Core pages,Dashboard,GET,/api/dashboard/metrics/vectorize-documents/count,MAIN,GET,/metrics/vectorized-documents/count
+T1 Core pages,Dashboard,GET,/api/dashboard/search-apis/status,MAIN,GET,/search-api/status
+T1 Core pages,Dashboard,GET,/api/dashboard/search-apis/data,MAIN,GET,/search-api/status
+T1 Core pages,Dashboard,GET,/api/dashboard/metrics/api-bi,MAIN,GET,/metrics/api/bi
+T1 Core pages,Dashboard,GET,/api/dashboard/metrics/documentvectorized,MAIN,GET,/metrics/documentvectorized
+T2 Core flow,Search APIs,POST,/api/test-api/call,MAIN,POST,{endpoint from body: /api/{search_api}/search}
+T3 Optional module,Chat with CK (LLM),GET,/api/chat-with-ck/models,OLLAMA,GET,/api/tags
+T3 Optional module,Chat with CK (LLM),POST,/api/chat-with-ck/ollama,OLLAMA,POST,/api/generate
+T3 Optional module,Chat with CK (LLM),POST,/api/chat-with-ck/ollama/stream,OLLAMA,POST,/api/generate
+T3 Optional module,Chat with CK (LLM),POST,/api/chat-with-ck/bedrock,AWS Bedrock,GET,InvokeModel / InvokeModelWithResponseStream
+T3 Optional module,Chat with CK (LLM),POST,/api/chat-with-ck/bedrock/stream,AWS Bedrock,GET,InvokeModel / InvokeModelWithResponseStream
+T1 Core pages,Connections / RBAC,POST,/api/rbac/createConnectionProfile,MAIN,POST,/rbac/createConnectionProfile
+T1 Core pages,Connections / RBAC,DELETE,/api/rbac/deleteConnectionProfile,MAIN,DELETE,/rbac/deleteConnectionProfile
+T1 Core pages,Connections / RBAC,PUT,/api/rbac/updateConnectionProfile,MAIN,PUT,/rbac/updateConnectionProfile
+T1 Core pages,Connections / RBAC,GET,/api/rbac/listConnectionProfiles,MAIN,GET,/rbac/listConnectionProfiles
+T1 Core pages,Connections / RBAC,GET,/api/rbac/connection-profiles/:profile_name/models,MAIN,GET,/rbac/connection-profiles/{param}/models
+T1 Core pages,Connections / RBAC,GET,/api/rbac/connectionTypes,MAIN,GET,/rbac/connectionTypes?category={param}
+T1 Core pages,Connections / RBAC,GET,/api/rbac/connectionCapabilities,MAIN,GET,/rbac/connectionCapabilities
+T0 Boot+Login,Platform (public),GET,/api/rbac/consent-notice,MAIN,GET,/rbac/consent/notice
+T1 Core pages,Connections / RBAC,POST,/rbac/authorize/path,MAIN,POST,/rbac/authorize/path
+T3 Optional module,BFF-local (app PostgreSQL; no backend),GET,/api/parser-profiles/test,BFF PostgreSQL (DATABASE_URL),-,-
+T1 Core pages,Profiles,POST,/api/parser-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/parser-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/parser-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/parser-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,DELETE,/api/parser-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/parser-profiles/external/list,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/parser-profiles,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/parser-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/parser-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Datasets,GET,/profiles/loadsamplefile,MAIN,GET,/profiles/loadsamplefile?file_id={param}
+T1 Core pages,Profiles,GET,/profiles/listcapability,TEMPLATE,GET,/profiles/listcapability?capability_type={param}
+T1 Core pages,Profiles,POST,/api/profiles/external/validate,MAIN,POST,/profiles/validate
+T1 Core pages,Profiles,GET,/api/profiles/external/form-schema,MAIN,GET,/profiles/form-schema?capability_type={param}
+T1 Core pages,Profiles,POST,/api/import-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/import-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/import-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,DELETE,/api/import-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/import-profiles/external/list,MAIN,GET,/profiles/list?type=Import
+T1 Core pages,Profiles,GET,/api/import-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type=Import
+T1 Core pages,Profiles,GET,/api/import-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type=Import
+T1 Core pages,Profiles,POST,/api/export-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/export-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/export-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,DELETE,/api/export-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/export-profiles/external/list,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/export-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/export-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Connections / RBAC,GET,/api/rbac/embedding/providers,MAIN,GET,/rbac/embedding/providers
+T1 Core pages,Connections / RBAC,GET,/api/rbac/embedding/providers/:provider/models,MAIN,GET,/rbac/embedding/providers/{param}/models
+T1 Core pages,Connections / RBAC,GET,/api/embedding/providers,MAIN,GET,/rbac/embedding/providers
+T1 Core pages,Connections / RBAC,GET,/api/embedding/providers/:provider/models,MAIN,GET,/rbac/embedding/providers/{param}/models
+T1 Core pages,Profiles,GET,/api/profiles/listprovideroptions,MAIN,GET,/profiles/listprovideroptions?provider_key={param}
+T1 Core pages,Profiles,GET,/api/export/qdrant/get-collections,MAIN,GET,/export/qdrant/get-collections
+T2 Core flow,Search APIs,GET,/api/search-api/exported-pipelines,MAIN,GET,/search-api/exported-pipelines
+T2 Core flow,Search APIs,GET,/api/search-api/form-schema,MAIN,GET,/search-api/form-schema?pipeline_name={param}
+T2 Core flow,Search APIs,POST,/api/search-api/validate,MAIN,POST,/search-api/validate
+T2 Core flow,Search APIs,GET,/api/search-api/pipeline-scope-fields,MAIN,GET,/search-api/pipeline-scope-fields?pipeline_name={param}
+T2 Core flow,Search APIs,GET,/api/search-api/list,MAIN,GET,/search-api/list
+T2 Core flow,Search APIs,GET,/api/search-api/consumer-grants/eligible,MAIN,GET,/search-api/consumer-grants/eligible{param}
+T2 Core flow,Search APIs,POST,/api/search-api/consumer-grants,MAIN,POST,/search-api/consumer-grants
+T2 Core flow,Search APIs,PUT,/api/search-api/consumer-grants/:userId,MAIN,PUT,/search-api/consumer-grants/{param}
+T2 Core flow,Search APIs,DELETE,/api/search-api/consumer-grants,MAIN,DELETE,/search-api/consumer-grants
+T2 Core flow,Search APIs,POST,/api/search-api/generate,MAIN,POST,/search-api/generate
+T2 Core flow,Search APIs,POST,/api/search-api/create,MAIN,POST,/search-api/create
+T2 Core flow,Search APIs,GET,/api/search-api/getconfig/:name,MAIN,GET,/search-api/{param}
+T2 Core flow,Search APIs,GET,/api/search-api/getconfig/:name,MAIN,POST,/search-api/update/{param}
+T2 Core flow,Search APIs,POST,/api/search-api/update/:name,MAIN,GET,/search-api/update/{param}
+T2 Core flow,Search APIs,PUT,/api/search-api/update/:name,MAIN,GET,/search-api/update/{param}
+T2 Core flow,Search APIs,DELETE,/api/search-api/delete/:name,MAIN,DELETE,/search-api/delete/{param}
+T2 Core flow,Search APIs,GET,/api/search-api/pipeline-document-security,MAIN,GET,/search-api/pipeline-document-security?{param}
+T2 Core flow,Search APIs,GET,/api/search-api/:name/document-security,MAIN,GET,/search-api/{param}/document-security
+T2 Core flow,Search APIs,GET,/api/search-api/:name/export,MAIN,GET,/search-api/{param}/export
+T2 Core flow,Search APIs,GET,/api/search-api/export/:name,MAIN,GET,/search-api/{param}/export
+T2 Core flow,Search APIs,POST,/api/search-api/retrievefile,MAIN,POST,/search-api/retrievefile
+T2 Core flow,Search APIs,POST,/api/chat/retrievefile,MAIN,POST,/search-api/retrievefile
+T2 Core flow,Search APIs,GET,/api/search-api/logs,MAIN,GET,/search-api/logs
+T2 Core flow,Search APIs,POST,/api/search-api/evaluationmetrics,MAIN,POST,/search-api/evaluationmetrics
+T2 Core flow,Search APIs,POST,/api/search-api/evaluationmetrics-new,MAIN,POST,/search-api/evaluationmetrics-new
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/document-details,MAIN,POST,/pipeline/document-details
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/document-details,MAIN,POST,/jobs/document-details
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/task-details,MAIN,POST,/jobs/task-details
+T1 Core pages,Profiles,POST,/api/embedding-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/embedding-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/embedding-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,DELETE,/api/embedding-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/embedding-profiles/external/list,MAIN,GET,/profiles/list?type=Embedding
+T1 Core pages,Profiles,GET,/api/embedding-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/embedding-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Profiles,POST,/api/textprocessing-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/textprocessing-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/textprocessing-profiles/external/delete/:name,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,DELETE,/api/textprocessing-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/textprocessing-profiles/external/list,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/textprocessing-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/textprocessing-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Profiles,POST,/api/chunking-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/chunking-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/chunking-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/chunking-profiles/external/list,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/chunking-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/chunking-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/export/kinds,MAIN,GET,/export/kinds
+T1 Core pages,Profiles,GET,/api/kg-export/strategy-catalog,MAIN,GET,/kg-export/strategy-catalog
+T1 Core pages,Profiles,GET,/api/entity-extraction/strategy-catalog,MAIN,GET,/entity-extraction/strategy-catalog
+T2 Core flow,Profile test-run (async worker),POST,/api/entity-extraction/runtime-extract,MAIN,POST,/entity-extraction/runtime-extract
+T2 Core flow,Profile test-run (async worker),GET,/api/entity-extraction/runtime-status/:taskId,MAIN,GET,/entity-extraction/runtime_status/{param}
+T1 Core pages,Profiles,GET,/api/entity-extraction-profiles/external/list,MAIN,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/entity-extraction-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type={param}
+T1 Core pages,Profiles,GET,/api/entity-extraction-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type={param}
+T1 Core pages,Profiles,POST,/api/entity-extraction-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/entity-extraction-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/entity-extraction-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T1 Core pages,Profiles,GET,/api/classification/strategy-catalog,MAIN,GET,/classification/strategy-catalog
+T2 Core flow,Profile test-run (async worker),POST,/api/classification/runtime-classify,MAIN,POST,/classification/runtime-classify
+T2 Core flow,Profile test-run (async worker),GET,/api/classification/runtime-status/:taskId,MAIN,GET,/classification/runtime_status/{param}
+T1 Core pages,Profiles,GET,/api/classification-profiles/external/list,MAIN,GET,/profiles/list?type=classification
+T1 Core pages,Profiles,GET,/api/classification-profiles/external/getconfig,MAIN,GET,/profiles/getconfig?name={param}&type=classification
+T1 Core pages,Profiles,GET,/api/classification-profiles/external/exists,MAIN,GET,/profiles/exists?name={param}&type=classification
+T1 Core pages,Profiles,POST,/api/classification-profiles/external/add,MAIN,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/classification-profiles/external/update,MAIN,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/classification-profiles/external/delete,MAIN,DELETE,/profiles/delete?name=&type=
+T2 Core flow,Profile test-run (async worker),POST,/api/chunking/runtime-chunk-json,MAIN,POST,/chunking/runtime-chunk-json
+T2 Core flow,Profile test-run (async worker),POST,/api/chunking/runtime-chunk,MAIN,POST,/chunking/runtime-chunk
+T2 Core flow,Profile test-run (async worker),GET,/api/chunking/status/:taskId,MAIN,GET,/chunking/runtime_status/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/check,MAIN,GET,/template/check-template
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/template/save,MAIN,POST,/template/save-template
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/list,MAIN,GET,/template/list
+T2 Core flow,Pipelines / Studio / Monitor,PUT,/api/template/update,MAIN,PUT,/template/update-template
+T2 Core flow,Pipelines / Studio / Monitor,DELETE,/api/template/delete/:template_name,MAIN,DELETE,/template/delete-template/{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/check-name,MAIN,POST,/pipeline/check-name
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/template/build-pipeline,MAIN,POST,/template/build-pipeline
+T2 Core flow,Profile test-run (async worker),POST,/api/parser/runtime-parse,MAIN,POST,/parser/runtime-parse
+T2 Core flow,Profile test-run (async worker),POST,/api/textprocessing/runtime-textprocess,MAIN,POST,/textprocessing/runtime-textprocess
+T2 Core flow,Profile test-run (async worker),GET,/api/textprocessing/status/:taskId,MAIN,GET,/textprocessing/runtime_status/{param}
+T2 Core flow,Profile test-run (async worker),GET,/api/parser/runtime-status/:taskId,MAIN,GET,/parser/runtime_status/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/external/active-list,MAIN,GET,/pipeline/active-list
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/external/inactive-list,MAIN,GET,/pipeline/inactive-list
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/external/archived-list,MAIN,GET,/pipeline/archived-list
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/trigger-grants,MAIN,GET,/pipeline/trigger-grants?user_id={param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/trigger-grants/eligible,MAIN,GET,/pipeline/trigger-grants/eligible{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/trigger-grants,MAIN,POST,/pipeline/trigger-grants
+T2 Core flow,Pipelines / Studio / Monitor,PUT,/api/pipeline/trigger-grants/:userId,MAIN,PUT,/pipeline/trigger-grants/{param}
+T2 Core flow,Pipelines / Studio / Monitor,DELETE,/api/pipeline/trigger-grants,MAIN,DELETE,/pipeline/trigger-grants
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/external/deploy-pipeline,MAIN,POST,/pipeline/deploy-pipeline
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/external/remove-pipeline,MAIN,POST,/pipeline/remove-pipeline
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/external/remove-pipeline,MAIN,POST,/process/remove-process
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/external/manual-run-pipeline,MAIN,POST,/pipeline/manual-run-pipeline
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/getjobs,MAIN,GET,/jobs/getjobs?dag_id={param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/external/pause-pipeline,MAIN,PATCH,/pipeline/pause-pipeline
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/get-archived-jobs,MAIN,GET,/jobs/get-archived-jobs?dag_id={param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/external/:dag_id/stages,MAIN,GET,/pipeline/{param}/stages
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/external/deletejob,MAIN,POST,/jobs/deletejob
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/external/resume-package,MAIN,POST,/jobs/resume-package
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/external/retrigger-entity-step,MAIN,POST,/jobs/retrigger-entity-step
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/jobs/external/retrigger-step,MAIN,POST,/jobs/retrigger-step
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/package-events/:dag_id/:run_id/:package_id,MAIN,GET,/jobs/package-events/{param}/{param}/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/document-trace/:dag_id/:run_id/:folder_id,MAIN,GET,/jobs/document-trace/{param}/{param}/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/:job_id/package/:package_id/step/:step_name/artifacts,MAIN,GET,/jobs/{param}/package/{param}/step/{param}/artifacts
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/jobs/external/:job_id/package/:package_id/step/:step_name/artifact,MAIN,GET,/jobs/{param}/package/{param}/step/{param}/artifact
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/external/list,MAIN,GET,/template/list
+T2 Core flow,Pipelines / Studio / Monitor,DELETE,/api/template/external/delete/:name,MAIN,DELETE,/template/delete-template/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/external/getconfig,MAIN,GET,/template/getconfig?template_name={param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/external/versions,MAIN,GET,/template/versions?template_name={param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/external/fetch-name,MAIN,GET,/template/fetch-name?template_name={param}
+T3 Optional module,RTG (grounding),GET,/api/rtg/apps,RTG,GET,/admin/apps
+T3 Optional module,RTG (grounding),POST,/api/rtg/apps,RTG,POST,/admin/apps
+T3 Optional module,RTG (grounding),DELETE,/api/rtg/apps/:appId,RTG,DELETE,/admin/apps/{param}
+T3 Optional module,RTG (grounding),GET,/api/rtg/traces,RTG,GET,/admin/traces?enabled={param}
+T3 Optional module,RTG (grounding),POST,/api/rtg/session/create,RTG,POST,/grounding/session/create
+T3 Optional module,RTG (grounding),POST,/api/rtg/session/:sessionId/qa,RTG,POST,/grounding/session/{param}/qa
+T1 Core pages,System Health,GET,/api/system/health,MAIN,GET,/system/health
+T1 Core pages,System Health,GET,/api/system/health/workers/detailed,MAIN,GET,/system/health/workers/detailed
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/search-apis/list,EVALUATION,GET,/search-api/list
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation-run,EVALUATION,GET,/search-api/evaluation/run/{param}
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation-runs,EVALUATION,GET,/search-api/evaluation/runs?search_api_name={param}
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation-run/summary,EVALUATION,GET,/search-api/evaluation/run/{param}/summary
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation-run/queries,EVALUATION,GET,/search-api/evaluation/run/{param}/queries
+T3 Optional module,Search API Evaluation,POST,/api/evaluation-metrics/evaluation-run/resume,EVALUATION,POST,/search-api/evaluation/run/{param}/resume
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation/compare,EVALUATION,GET,/search-api/evaluation/compare?{param}
+T3 Optional module,Search API Evaluation,POST,/api/evaluation-metrics/evaluation-run/upload,EVALUATION,POST,/search-api/evaluation/run/upload
+T3 Optional module,Search API Evaluation,GET,/api/evaluation-metrics/evaluation-run/compare,EVALUATION,GET,/search-api/evaluation/compare?{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/template/save-design,TEMPLATE,POST,/template/save-design
+T2 Core flow,Pipelines / Studio / Monitor,PUT,/api/template/update-design,TEMPLATE,PUT,/template/update-design
+T2 Core flow,Pipelines / Studio / Monitor,DELETE,/api/template/design/:template_name,TEMPLATE,DELETE,/template/design/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/design/:template_name,TEMPLATE,GET,/template/design/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/check-design,TEMPLATE,GET,/template/check-design?{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/designs,TEMPLATE,GET,/template/designs
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/design-versions,TEMPLATE,GET,/template/design-versions?{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/node-types,TEMPLATE,GET,/template/node-types
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/sample-flows,TEMPLATE,GET,/template/sample-flows
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/template/sample-flow/:template_name,TEMPLATE,GET,/template/sample-flow/{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/template/validate-graph,TEMPLATE,POST,/template/validate-graph
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/template/validate-expressions,TEMPLATE,POST,/template/validate-expressions
+T1 Core pages,Profiles,GET,/api/template/profiles/list,TEMPLATE,GET,/profiles/list?type={param}
+T1 Core pages,Profiles,GET,/api/template/connection-profiles,TEMPLATE,GET,/template/connection-profiles{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/workflow/build,TEMPLATE,POST,/pipeline/build-pipeline
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/workflow/runs/:dagId,TEMPLATE,GET,/jobs/pipeline-runs/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/workflow/run-detail/:dagId/:runId,TEMPLATE,GET,/jobs/pipeline-run-detail/{param}/{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/workflow/retrigger-step,TEMPLATE,POST,/pipeline/retrigger-step
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/quick-run,TEMPLATE,POST,/pipeline/quick-run
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/quick-run/:id/refresh,TEMPLATE,GET,/pipeline/quick-run/{param}/refresh
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/quick-run/:id/retry,TEMPLATE,POST,/pipeline/quick-run/{param}/retry
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/quick-run/:id/approve,TEMPLATE,POST,/pipeline/quick-run/{param}/approve
+T2 Core flow,Pipelines / Studio / Monitor,DELETE,/api/pipeline/quick-run/:id,TEMPLATE,DELETE,/pipeline/quick-run/{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/quick-runs,TEMPLATE,GET,/pipeline/quick-runs (fallback /pipeline/quick-run/list)
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/quick-run/list,TEMPLATE,GET,/pipeline/quick-runs (fallback /pipeline/quick-run/list)
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/quick-run/:id/pin,TEMPLATE,POST,/pipeline/quick-run/{param}/pin?pinned={param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/quick-run/upload,TEMPLATE,POST,/pipeline/quick-run/upload
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/approve-step,TEMPLATE,POST,/pipeline/approve-step
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/contracts,TEMPLATE,GET,/contracts{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/contracts/:key,TEMPLATE,GET,/contracts/{param}
+T1 Core pages,Profiles,GET,/api/profiles/getconfig,TEMPLATE,GET,/profiles/getconfig{param}
+T1 Core pages,Profiles,GET,/api/profiles/create-options,TEMPLATE,GET,/profiles/create-options{param}
+T1 Core pages,Profiles,POST,/api/profiles/add,TEMPLATE,POST,/profiles/add
+T1 Core pages,Profiles,PUT,/api/profiles/update,TEMPLATE,PUT,/profiles/update
+T1 Core pages,Profiles,DELETE,/api/profiles/delete,TEMPLATE,DELETE,/profiles/delete{param}
+T3 Optional module,Guardrails,GET,/api/guardrails/health,GUARDRAIL,GET,/guardrails/health
+T3 Optional module,Guardrails,GET,/api/guardrails/checks,GUARDRAIL,GET,/guardrails/checks
+T3 Optional module,Guardrails,GET,/api/guardrails/list,GUARDRAIL,GET,/guardrails/list
+T3 Optional module,Guardrails,GET,/api/guardrails/getconfig,GUARDRAIL,GET,/guardrails/getconfig
+T3 Optional module,Guardrails,POST,/api/guardrails/add,GUARDRAIL,POST,/guardrails/add
+T3 Optional module,Guardrails,PUT,/api/guardrails/update,GUARDRAIL,PUT,/guardrails/update
+T3 Optional module,Guardrails,DELETE,/api/guardrails/delete,GUARDRAIL,DELETE,/guardrails/delete
+T3 Optional module,Guardrails,POST,/api/guardrails/test,GUARDRAIL,POST,/guardrails/test
+T3 Optional module,Guardrails,GET,/api/guardrails/events,GUARDRAIL,GET,/guardrails/events
+T3 Optional module,Guardrails,GET,/api/guardrails/events/facets,GUARDRAIL,GET,/guardrails/events/facets
+T3 Optional module,Guardrails,GET,/api/guardrails/checks/registry,GUARDRAIL,GET,/guardrails/checks/registry
+T3 Optional module,Guardrails,PUT,/api/guardrails/checks/registry,GUARDRAIL,PUT,/guardrails/checks/registry
+T3 Optional module,Guardrails,POST,/api/guardrails/checks/sync,GUARDRAIL,POST,/guardrails/checks/sync
+T3 Optional module,Guardrails,GET,/api/config/observability,GUARDRAIL,GET,/config/observability
+T1 Core pages,Connections / RBAC,GET,/api/rbac/listConnectionProfiles,MAIN,GET,/rbac/listConnectionProfiles{param}
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/:status-list,TEMPLATE,GET,/pipeline/{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/ingest/files,TEMPLATE,POST,/ingest/files
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/ingest/status/:taskId,TEMPLATE,GET,/ingest/status/{param}
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/deletejob,TEMPLATE,POST,/pipeline/deletejob
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/clearjob,TEMPLATE,POST,/pipeline/clearjob
+T2 Core flow,Pipelines / Studio / Monitor,POST,/api/pipeline/execute-step,TEMPLATE,POST,/pipeline/execute-step
+T2 Core flow,Pipelines / Studio / Monitor,GET,/api/pipeline/step-status,TEMPLATE,GET,/pipeline/step-status?{param}
+T3 Optional module,Costing,GET,/api/cost/summary,MAIN,GET,/cost/summary
+T3 Optional module,Costing,GET,/api/cost/unit-economics,MAIN,GET,/cost/unit-economics
+T3 Optional module,Costing,GET,/api/cost/grouped,MAIN,GET,/cost/grouped
+T3 Optional module,Costing,GET,/api/cost/breakdown,MAIN,GET,/cost/breakdown
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/mode,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/me,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),POST,/api/chat/login,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),POST,/api/chat/logout,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/users,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/search-apis,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),POST,/api/chat/search,MAIN + Chat PostgreSQL,POST,/rbac/token ; /api/{search_api}/search
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/sessions,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),POST,/api/chat/sessions,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/sessions/:id,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),PUT,/api/chat/sessions/:id,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),DELETE,/api/chat/sessions/:id,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/settings,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),PUT,/api/chat/settings,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
+T3 Optional module,Knowledge Assistant admin (admin role),*,"/api/chat-admin/* (users, roles, security-groups, consumer-accounts)",MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status
