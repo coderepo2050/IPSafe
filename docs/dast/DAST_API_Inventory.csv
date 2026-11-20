@@ -112,9 +112,9 @@ T2 Core flow,Search APIs,POST,/api/search-api/consumer-grants,MAIN,POST,/search-
 T2 Core flow,Search APIs,PUT,/api/search-api/consumer-grants/:userId,MAIN,PUT,/search-api/consumer-grants/{param}
 T2 Core flow,Search APIs,DELETE,/api/search-api/consumer-grants,MAIN,DELETE,/search-api/consumer-grants
 T2 Core flow,Search APIs,POST,/api/search-api/generate,MAIN,POST,/search-api/generate
+T2 Core flow,Search APIs (direct /backend proxy; page /create-api),POST,/backend/search-api/generate,MAIN,POST,/search-api/generate
 T2 Core flow,Search APIs,POST,/api/search-api/create,MAIN,POST,/search-api/create
 T2 Core flow,Search APIs,GET,/api/search-api/getconfig/:name,MAIN,GET,/search-api/{param}
-T2 Core flow,Search APIs,GET,/api/search-api/getconfig/:name,MAIN,POST,/search-api/update/{param}
 T2 Core flow,Search APIs,POST,/api/search-api/update/:name,MAIN,GET,/search-api/update/{param}
 T2 Core flow,Search APIs,PUT,/api/search-api/update/:name,MAIN,GET,/search-api/update/{param}
 T2 Core flow,Search APIs,DELETE,/api/search-api/delete/:name,MAIN,DELETE,/search-api/delete/{param}
@@ -306,3 +306,7 @@ T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),DELETE,/api/chat
 T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),GET,/api/chat/settings,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
 T3 Optional module,Knowledge Assistant chat (CHAT_DATABASE_URL),PUT,/api/chat/settings,MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status ; /search-api/{name} ; /search-api/consumer-grants/eligible
 T3 Optional module,Knowledge Assistant admin (admin role),*,"/api/chat-admin/* (users, roles, security-groups, consumer-accounts)",MAIN + Chat PostgreSQL,GET,/rbac/me ; /rbac/users ; /search-api/status
+T2 Core flow,Search API runtime (generated per search API),POST,/api/test-api/call (body endpoint=/api/{search_api_name}/search),MAIN,POST,/api/{search_api_name}/search
+T2 Core flow,Search API runtime (generated per search API; scan backend directly),GET,- (not exposed by BFF),MAIN,GET,/api/{search_api_name}/docs
+T2 Core flow,Search API runtime (generated per search API; scan backend directly),GET,- (not exposed by BFF),MAIN,GET,/api/{search_api_name}/openapi.json
+T2 Core flow,Search API runtime (generated per search API; scan backend directly),GET,- (not exposed by BFF),MAIN,GET,/api/{search_api_name}/redoc
