@@ -69,7 +69,7 @@ export default defineConfig({
     },
     proxy: {
       "/api/test-files": {
-        target: "http://10.73.88.101:8000",
+        target: (process.env.EXTERNAL_API_BASE_URL || "http://10.73.88.101:8000").split(",")[0].trim(),
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/test-files/, "/test-files"),
       },

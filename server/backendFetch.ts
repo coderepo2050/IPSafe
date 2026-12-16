@@ -1,12 +1,12 @@
 import {
-  fetch as undiciFetch,
   Headers,
   type RequestInfo,
   type RequestInit,
   type Response,
 } from "undici";
+import { backendPool } from "./backendPool";
 import {
-  EXTERNAL_API_BASE_URL,
+  EXTERNAL_API_BASE_URLS,
   EVALUATION_API_BASE_URL,
   RTG_API_BASE_URL,
   TEMPLATE_API_BASE_URL,
@@ -21,7 +21,8 @@ import { getRequestCookie, markBackendUnauthorized } from "./requestContext";
  * to the backend, so the backend's RBAC middleware sees an authenticated
  * session. The cookie is attached ONLY for requests targeting a known backend
  * origin — never to file shares or other hosts — so the session token can't
- * leak off-platform. All other behaviour is identical to undici `fetch`.
+ * leak off-platform. Calls to the main backend go to whichever configured host is
+ * available (server/backendPool.ts). Otherwise identical to undici `fetch`.
  */
 
 function originOf(url?: string): string | null {
@@ -35,7 +36,7 @@ function originOf(url?: string): string | null {
 
 const BACKEND_ORIGINS = new Set(
   [
-    EXTERNAL_API_BASE_URL,
+    ...EXTERNAL_API_BASE_URLS,
     EVALUATION_API_BASE_URL,
     RTG_API_BASE_URL,
     TEMPLATE_API_BASE_URL,
@@ -68,7 +69,7 @@ export async function fetch(
     if (!headers.has("cookie")) headers.set("cookie", cookie);
     init = { ...init, headers };
   }
-  const response = await undiciFetch(input, init);
+  const response = await backendPool.fetch(input, init);
   // Flag session loss so the response layer can surface a real 401 even when a
   // route would otherwise swallow it into a 200 fallback.
   if (toBackend && response.status === 401) {

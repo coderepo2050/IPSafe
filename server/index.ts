@@ -1,9 +1,12 @@
+// Must stay the first import: modules below read process.env while loading.
+import "./loadEnv";
 import express, { type Request, Response, NextFunction } from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import { registerRoutes } from "./routes";
 import { chatSessionsBodyParser } from "./chatRoutes";
 import { setupVite, serveStatic, log } from "./vite";
 import { EXTERNAL_API_BASE_URL } from "./config";
+import { backendPool, isConnectFailure } from "./backendPool";
 import { buildInfo } from "./buildInfo";
 import { runWithRequestContext, wasBackendUnauthorized } from "./requestContext";
 import {
@@ -19,10 +22,6 @@ import {
 import { serverProtocol } from "./httpSafety";
 import { enforceNodeRuntime } from "./nodeRuntime";
 import { createServer } from "http";
-import dotenv from "dotenv";
-
-// Load environment variables
-dotenv.config();
 
 // Refuse to start on an unsupported / end-of-life Node.js release (FE-04).
 enforceNodeRuntime();
@@ -104,6 +103,8 @@ app.use(
   "/backend",
   createProxyMiddleware({
     target: BACKEND_TARGET,
+    // Follow failover between the hosts in EXTERNAL_API_BASE_URL.
+    router: () => backendPool.resolve(BACKEND_TARGET),
     changeOrigin: true,
     pathRewrite: { "^/backend": "" },
     // Rewrite the Set-Cookie domain so the session cookie is scoped to the
@@ -111,6 +112,19 @@ app.use(
     cookieDomainRewrite: "",
     xfwd: true,
     on: {
+      // The body has been streamed, so this request cannot be replayed; the next one
+      // goes to the other host.
+      error: (err, _req, res, target) => {
+        if (target && isConnectFailure(err)) {
+          const url = typeof target === "string" ? target : (target as { href?: string }).href;
+          if (url) backendPool.switchFrom(new URL(url).origin, "connection failed");
+        }
+        // Setting this handler replaces the library's own error reply, so send one.
+        if (!("writeHead" in res)) return void res.destroy();
+        if (res.headersSent) return void res.destroy();
+        res.writeHead(502, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ detail: "Backend is unavailable. Please try again." }));
+      },
       proxyReq: (_proxyReq, req) => {
         if (!AUTH_TRACE) return;
         const path = (req as Request).originalUrl.replace(/^\/backend/, "");
@@ -248,6 +262,7 @@ async function findAvailablePort(startPort: number, maxAttempts: number = 10): P
 
 (async () => {
   const server = await registerRoutes(app);
+  backendPool.startMonitoring();
 
   app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
