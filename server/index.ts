@@ -1,3 +1,5 @@
+// Must stay the first import: modules below read process.env while loading.
+import "./loadEnv";
 import express, { type Request, Response, NextFunction } from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import { registerRoutes } from "./routes";
@@ -19,10 +21,6 @@ import {
 import { serverProtocol } from "./httpSafety";
 import { enforceNodeRuntime } from "./nodeRuntime";
 import { createServer } from "http";
-import dotenv from "dotenv";
-
-// Load environment variables
-dotenv.config();
 
 // Refuse to start on an unsupported / end-of-life Node.js release (FE-04).
 enforceNodeRuntime();
