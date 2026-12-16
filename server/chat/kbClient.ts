@@ -4,17 +4,20 @@
  * Two credentials, never mixed (CHAT_V1_REQUIREMENTS.md §10.3):
  *   - operator/admin CB cookie  → `backendFetch` (forwards the browser cookie)
  *       /rbac/me, /rbac/users, grants, /search-api/status, /search-api/{name}
- *   - role consumer token       → plain undici fetch, NO cookie
+ *   - role consumer token       → plain fetch, NO cookie
  *       /rbac/token, /api/{name}/search
  *
  * The search call must never carry the operator cookie: an admin CB session
  * ignores document security (finding F5), which would defeat `user_context`.
  */
-import { fetch as plainFetch } from "undici";
 import { fetch as cookieFetch } from "../backendFetch";
+import { backendPool } from "../backendPool";
 import { EXTERNAL_API_BASE_URL } from "../config";
 
 const TIMEOUT_MS = 30_000;
+
+/** Backend call without the browser cookie. */
+const plainFetch = backendPool.fetch.bind(backendPool);
 
 export class KbError extends Error {
   constructor(
